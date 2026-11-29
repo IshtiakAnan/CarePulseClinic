@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSE 3206 Lab 6 Project Report — CarePulse Clinic</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    color: #111827;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* RUET COVER PAGE */
+  .cover-page {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 8px;
+  }
+  .motto {
+    font-size: 11pt;
+    font-style: italic;
+    color: #111;
+    margin-bottom: 4px;
+  }
+  .univ-title {
+    font-size: 17pt;
+    font-weight: bold;
+    color: #000;
+    margin: 2px 0;
+  }
+  .dept-title {
+    font-size: 12.5pt;
+    font-weight: bold;
+    color: #111;
+    margin: 2px 0 10px 0;
+  }
+  .logo-box {
+    margin: 10px auto 12px auto;
+  }
+  .logo-box img {
+    width: 36mm;
+    height: auto;
+  }
+  .lab-report-title {
+    font-size: 18pt;
+    font-weight: bold;
+    color: #000;
+    margin: 8px 0 14px 0;
+    letter-spacing: 0.4px;
+  }
+  .course-info-table {
+    width: 100%;
+    margin: 0 auto 14px auto;
+    border-collapse: collapse;
+  }
+  .course-info-table td {
+    padding: 4px 6px;
+    font-size: 10.5pt;
+    text-align: left;
+    vertical-align: top;
+  }
+  .course-info-table td.col-label {
+    width: 28%;
+    font-weight: bold;
+  }
+  .course-info-table td.col-val {
+    width: 72%;
+  }
+  .sub-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid #333;
+    margin-bottom: 14px;
+  }
+  .sub-table td {
+    border: 1.5px solid #333;
+    padding: 10px 12px;
+    vertical-align: top;
+    text-align: left;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  .sub-by-col { width: 52%; }
+  .sub-to-col { width: 48%; }
+  .sub-title {
+    font-weight: bold;
+    text-decoration: underline;
+    margin-bottom: 6px;
+  }
+  .remarks-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid #333;
+  }
+  .remarks-table td {
+    border: 1.5px solid #333;
+    height: 60px;
+    vertical-align: top;
+    text-align: left;
+    padding: 8px 12px;
+    font-weight: bold;
+  }
+
+  /* REPORT BODY */
+  h1 {
+    font-size: 14.5pt;
+    color: #0f4c5c;
+    border-bottom: 1.5px solid #0f4c5c;
+    padding-bottom: 3px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #0f766e;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11pt;
+    color: #1e293b;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
+  }
+  p, li {
+    text-align: justify;
+    margin: 4px 0;
+  }
+  ul, ol {
+    margin: 4px 0 8px 0;
+    padding-left: 20px;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #94a3b8;
+    padding: 5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.data-table th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: bold;
+  }
+  pre {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0f766e;
+    padding: 8px 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 8.2pt;
+    line-height: 1.32;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 6px 0 10px 0;
+    page-break-inside: avoid;
+  }
+  .term-box {
+    background: #0f172a;
+    color: #f8fafc;
+    border-left: 4px solid #10b981;
+    padding: 8px 10px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 8pt;
+    line-height: 1.3;
+    white-space: pre-wrap;
+    margin: 6px 0 10px 0;
+    page-break-inside: avoid;
+  }
+  .figure-box {
+    text-align: center;
+    margin: 10px 0 14px 0;
+    page-break-inside: avoid;
+  }
+  .figure-box img {
+    max-width: 98%;
+    max-height: 290px;
+    border: 1px solid #cbd5e1;
+    padding: 4px;
+    background: #fff;
+  }
+  .figure-box.tall img {
+    max-height: 440px;
+  }
+  .keep-together {
+    page-break-inside: avoid;
+  }
+  .figure-caption {
+    font-size: 9pt;
+    font-style: italic;
+    color: #475569;
+    margin-top: 4px;
+  }
+  .callout {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-left: 4px solid #0f766e;
+    padding: 8px 12px;
+    margin: 8px 0;
+    font-size: 9.8pt;
+    page-break-inside: avoid;
+  }
+  .essay-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    padding: 12px 14px;
+    margin: 10px 0;
+  }
+  .essay-box p {
+    margin-bottom: 8px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    padding: 1px 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page">
+  <div class="motto">Heaven's Light is Our Guide</div>
+  <div class="univ-title">Rajshahi University of Engineering and Technology</div>
+  <div class="dept-title">Department of Computer Science &amp; Engineering</div>
+
+  <div class="logo-box">
+    <img src="assets/ruet-logo-png.png" alt="RUET Logo">
+  </div>
+
+  <div class="lab-report-title">LAB 6 PROJECT REPORT &amp; REFLECTION ESSAY</div>
+
+  <table class="course-info-table">
+    <tr>
+      <td class="col-label">Course Title</td>
+      <td class="col-val">: Software Engineering Sessional</td>
+    </tr>
+    <tr>
+      <td class="col-label">Course Code</td>
+      <td class="col-val">: CSE 3206 (CO4, PO12)</td>
+    </tr>
+    <tr>
+      <td class="col-label">Experiment</td>
+      <td class="col-val">: Lab 6 — Full-SDLC Capstone Application &amp; Self-Directed Learning Reflection</td>
+    </tr>
+    <tr>
+      <td class="col-label">Project Title</td>
+      <td class="col-val">: CarePulse — Smart Clinic Appointment, Consultation &amp; Billing System</td>
+    </tr>
+    <tr>
+      <td class="col-label">Repository Link</td>
+      <td class="col-val">: https://github.com/IshtiakAnan/CarePulseClinic</td>
+    </tr>
+    <tr>
+      <td class="col-label">Date of Submission</td>
+      <td class="col-val">: 30.11.2026</td>
+    </tr>
+  </table>
+
+  <table class="sub-table">
+    <tr>
+      <td class="sub-by-col">
+        <div class="sub-title">Submitted By:</div>
+        <strong>Name:</strong> Ishtiak Ahmad Anan<br>
+        <strong>Roll:</strong> 2203124<br>
+        <strong>Series:</strong> 2022<br>
+        <strong>Section:</strong> C<br>
+        <strong>Submission Type:</strong> Individual Capstone (CO4)
+      </td>
+      <td class="sub-to-col">
+        <div class="sub-title">Submitted To:</div>
+        <strong>Farjana Parvin</strong><br>
+        Assistant Professor<br>
+        Department of Computer Science &amp; Engineering<br>
+        Rajshahi University of Engineering and Technology (RUET)
+      </td>
+    </tr>
+  </table>
+
+  <table class="remarks-table">
+    <tr>
+      <td>Remarks:</td>
+    </tr>
+  </table>
+</div>
+
+<!-- ==================== SECTION 1: OVERVIEW & REQUIREMENTS ==================== -->
+<h1>1. Project Overview, Requirements &amp; Process Model</h1>
+
+<h2>1.1 Domain Selection &amp; Six Functional Modules</h2>
+<p>
+  <strong>CarePulse</strong> is a full-SDLC Smart Clinic Appointment, Consultation, and Billing Management System built with <strong>FastAPI</strong>, <strong>SQLite</strong>, <strong>Jinja2</strong>, <strong>PyTest + <code>unittest.mock</code></strong>, <strong>Selenium WebDriver</strong>, <strong>GitHub Actions CI</strong>, and <strong>Swagger / OpenAPI 3.1</strong>. It provides persistent relational storage across six normalized SQLite tables (<code>patients</code>, <code>doctors</code>, <code>appointments</code>, <code>consultations</code>, <code>invoices</code>, and <code>notifications</code>) with foreign-key enforcement and an extensible layered architecture:
+</p>
+<ol>
+  <li><strong>Module 1 — Patient &amp; Doctor Registry (<code>RegistryService</code>):</strong> Registers and searches patients with unique phone checks and billing tiers (<code>REGULAR</code>, <code>SENIOR</code>, <code>INSURED</code>), and doctors with BMDC license uniqueness, fee, and daily capacity limits.</li>
+  <li><strong>Module 2 — Conflict-Free Appointment Scheduling (<code>AppointmentService</code>):</strong> Books outpatient slots while enforcing clinic hours (<code>09:00–20:00</code>), doctor daily capacity, and double-booking prevention (enforced both in service logic and via SQLite partial unique index <code>idx_active_doctor_slot</code>).</li>
+  <li><strong>Module 3 — Consultation &amp; Prescriptions (<code>ConsultationService</code>):</strong> Records patient vitals, clinical diagnosis, and itemized prescriptions, automatically computing medication charges and transitioning the appointment to <code>COMPLETED</code>.</li>
+  <li><strong>Module 4 — Strategy Billing &amp; Payment Processing (<code>BillingService</code>):</strong> Computes itemized invoices via runtime <code>BillingStrategy</code> selection and settles payments across <code>BKASH</code>, <code>CARD</code>, and <code>CASH</code> via unified <code>PaymentGateway</code> adapters.</li>
+  <li><strong>Module 5 — Notification &amp; Audit Event Trail (<code>NotificationService</code>):</strong> Subscribes to domain events via <code>ClinicEventBus</code>, instantiates delivery channels using Factory Method, and persists audit records.</li>
+  <li><strong>Module 6 — Operational Analytics &amp; OpenAPI Explorer (<code>AnalyticsService</code>):</strong> Aggregates KPI metrics (billed, collected, outstanding revenue, visit statuses, doctor utilization) and serves interactive Swagger/OpenAPI 3.1 API documentation at <code>/docs</code>.</li>
+</ol>
+
+<div class="keep-together">
+<h2>1.2 Functional &amp; Non-Functional Requirements</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>ID</th><th>Requirement Summary</th><th>Module / Verification</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>FR-01</strong></td><td>Register/search patients with unique phone validation and billing tier (<code>REGULAR</code>, <code>SENIOR</code>, <code>INSURED</code>).</td><td>Module 1 / Unit + Integration</td></tr>
+    <tr><td><strong>FR-02</strong></td><td>Register/filter doctors by specialization, fee, daily capacity, and unique license code.</td><td>Module 1 / Unit + Integration</td></tr>
+    <tr><td><strong>FR-03</strong></td><td>Schedule appointments enforcing clinic hours (09:00–20:00), daily cap, and zero double-booking.</td><td>Module 2 / Unit + Selenium</td></tr>
+    <tr><td><strong>FR-04</strong></td><td>Cancel scheduled visits while blocking cancellation of completed visits.</td><td>Module 2 / Unit + API</td></tr>
+    <tr><td><strong>FR-05</strong></td><td>Record diagnosis and itemized prescriptions; auto-complete scheduled appointment.</td><td>Module 3 / Unit + Selenium</td></tr>
+    <tr><td><strong>FR-06</strong></td><td>Generate invoices dynamically applying <code>STANDARD</code>, <code>SENIOR</code>, <code>INSURED</code>, or <code>FOLLOW_UP</code> rules.</td><td>Module 4 / Strategy TDD</td></tr>
+    <tr><td><strong>FR-07</strong></td><td>Settle unpaid invoices through <code>BKASH</code>, <code>CARD</code>, or <code>CASH</code> adapters preventing double payment.</td><td>Module 4 / Adapter + Mock</td></tr>
+    <tr><td><strong>FR-08</strong></td><td>Persist audit &amp; SMS/Email notification records automatically on lifecycle events.</td><td>Module 5 / Observer + Factory</td></tr>
+    <tr><td><strong>FR-09</strong></td><td>Expose clinic KPI summary, doctor utilization, and interactive OpenAPI 3.1 Swagger docs.</td><td>Module 6 / Contract Tests</td></tr>
+    <tr><td><strong>NFR-01</strong></td><td>Persistent SQLite storage with foreign keys, atomic commits, and parameterized queries.</td><td>SQLite Integration Test</td></tr>
+    <tr><td><strong>NFR-02</strong></td><td>Modular SOLID design achieving &ge; 85% automated test coverage and clean Ruff linting.</td><td>CI Gate (93.90% achieved)</td></tr>
+    <tr><td><strong>NFR-03</strong></td><td>Deterministic JSON error schema (<code>ErrorResponse</code>) for HTTP 400/402/404/409 failures.</td><td>OpenAPI + API Tests</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>1.3 User Stories &amp; Use Cases</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>User Story / Use Case</th><th>Actor</th><th>Flow &amp; Acceptance Criteria</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>US-01 / UC-01</strong></td><td>Receptionist</td><td>Register patient with phone &amp; tier so future visits apply automatic discounts; duplicate phones return <code>409 Conflict</code>.</td></tr>
+    <tr><td><strong>US-02 / UC-02</strong></td><td>Receptionist</td><td>Book doctor time slot; slots outside <code>09:00–20:00</code> return <code>400</code> and occupied slots return <code>409</code> with inline banner.</td></tr>
+    <tr><td><strong>US-03 / UC-03</strong></td><td>Physician</td><td>Record vitals, diagnosis, and prescription items; medication sum is computed and appointment becomes <code>COMPLETED</code>.</td></tr>
+    <tr><td><strong>US-04 / UC-04</strong></td><td>Billing Clerk</td><td>Generate itemized invoice using patient tier or strategy override and settle via bKash/Card adapter producing receipt ID.</td></tr>
+    <tr><td><strong>US-05 / UC-05</strong></td><td>Clinic Admin</td><td>Inspect revenue/doctor utilization on Analytics dashboard, verify Observer audit logs, and test endpoints in Swagger <code>/docs</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2>1.4 Prototype Mock-up</h2>
+<p>
+  Before implementation, a low-fidelity interactive wireframe prototype (<code>docs/prototype/mockup.html</code>) was designed to validate layout hierarchy across KPI cards, appointment booking controls, and billing/payment workflows.
+</p>
+<div class="figure-box">
+  <img src="evidence/screenshots/00_prototype_mockup.png" alt="Prototype Mockup">
+  <div class="figure-caption">Figure 1.1: Initial SDLC Phase-1 UI Prototype Mock-up (<code>docs/prototype/mockup.html</code>)</div>
+</div>
+
+<h2>1.5 Chosen Process Model &amp; Justification</h2>
+<p>
+  <strong>Selected Process Model: Agile Scrum (Iterative &amp; Incremental Sprints).</strong> CarePulse was delivered across focused increments: (1) Domain Models &amp; Patterns, (2) Registry &amp; SQLite Persistence, (3) Conflict-Free Scheduling, (4) Consultation &amp; Billing, and (5) OpenAPI Docs, Selenium E2E &amp; CI. Agile Scrum is justified because clinic business policies—such as senior discount percentages, insurance copays, and slot capacity constraints—evolve continuously as receptionists and doctors test increments. Each sprint concludes with runnable software, TDD tests, and Swagger UI verification. Conversely, the traditional <strong>Waterfall Model</strong> would freeze discount rules and schema designs upfront, delaying working software until final integration and increasing the cost of fixing late interface mismatches.
+</p>
+
+<!-- ==================== SECTION 2: DESIGN PATTERNS & UML ==================== -->
+<div class="page-break"></div>
+<h1>2. Architecture &amp; Design Patterns</h1>
+
+<h2>2.1 System UML Class Diagram</h2>
+<div class="figure-box tall">
+  <img src="diagrams/uml_class_diagram.png" alt="CarePulse UML Class Diagram">
+  <div class="figure-caption">Figure 2.1: Complete UML Class Diagram illustrating Service Layer, SQLite Repositories, and Four GoF Patterns</div>
+</div>
+
+<div class="page-break"></div>
+<div class="keep-together">
+<h2>2.2 Design Pattern Analysis (4 Patterns Across All 3 GoF Categories)</h2>
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Pattern &amp; Category</th>
+      <th>Project Location</th>
+      <th>Problem Solved in CarePulse</th>
+      <th>Alternative Considered &amp; Rejected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Factory Method</strong><br><em>(Creational)</em></td>
+      <td><code>app/patterns/factory.py</code><br><code>NotificationChannelFactory</code></td>
+      <td>Decouples channel creation (<code>EmailChannel</code>, <code>SMSChannel</code>, <code>AuditLogChannel</code>) from <code>NotificationService</code> so new transports (e.g., WhatsApp) require zero changes to callers.</td>
+      <td><strong>Abstract Factory:</strong> Over-engineered for instantiating a single notification channel product rather than coordinated multi-object UI/theme families.</td>
+    </tr>
+    <tr>
+      <td><strong>Adapter</strong><br><em>(Structural)</em></td>
+      <td><code>app/patterns/adapter.py</code><br><code>BkashGatewayAdapter</code>,<br><code>CardStripeGatewayAdapter</code></td>
+      <td>Bridges incompatible third-party SDK signatures (<code>LegacyBkashSDK.send_trx</code> returning a <code>dict</code>; <code>MockCardProcessorSDK.charge_cents</code> requiring integer cents) into one unified <code>PaymentGateway.charge()</code> contract.</td>
+      <td><strong>Facade:</strong> Simplifies a multi-class subsystem behind a high-level API rather than converting one incompatible vendor interface to an existing target interface.</td>
+    </tr>
+    <tr>
+      <td><strong>Strategy</strong><br><em>(Behavioral)</em></td>
+      <td><code>app/patterns/strategy.py</code><br><code>BillingStrategy</code> + <code>InvoiceCalculator</code></td>
+      <td>Eliminates brittle <code>if/elif</code> branches in <code>BillingService</code> and allows runtime switching across <code>StandardFeeStrategy</code>, <code>SeniorCitizenDiscountStrategy</code> (20% off fee), <code>InsuranceCopayStrategy</code> (70% covered), and <code>FollowUpDiscountStrategy</code> (50% off fee).</td>
+      <td><strong>Template Method:</strong> Encodes pricing variants via static subclassing, preventing dynamic runtime switching when a billing clerk overrides a patient's default tier.</td>
+    </tr>
+    <tr>
+      <td><strong>Observer</strong><br><em>(Behavioral)</em></td>
+      <td><code>app/patterns/observer.py</code><br><code>ClinicEventBus</code></td>
+      <td>Decouples transactional booking, consultation, and payment services from downstream side effects (<code>AuditTrailObserver</code> persisting logs, <code>MetricsCounterObserver</code>, <code>PatientNotificationObserver</code>), preserving SRP and OCP.</td>
+      <td><strong>Direct Service Coupling:</strong> Calling notification/audit writers inline inside every service method forces edits across core transaction code whenever a listener is added.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ==================== SECTION 3: SOFTWARE TESTING & SELENIUM ==================== -->
+<div class="page-break"></div>
+<h1>3. Software Testing, TDD, Mocks &amp; Selenium E2E</h1>
+
+<h2>3.1 Test-Driven Development (TDD) &amp; Mock Isolation Strategy</h2>
+<p>
+  Core domain patterns and services followed strict <strong>Red &rarr; Green &rarr; Refactor</strong> cycles recorded directly in Git commits (<code>3042b77</code> and <code>cc28ad0</code> commit failing TDD tests prior to production implementation). External dependencies were systematically isolated in unit tests using <code>unittest.mock.Mock(spec=...)</code>:
+</p>
+<ul>
+  <li><strong>Repository Isolation:</strong> <code>test_registry_service.py</code>, <code>test_appointment_service.py</code>, <code>test_consultation_service.py</code>, <code>test_billing_service.py</code>, and <code>test_analytics_service.py</code> mock all <code>ABC</code> repository interfaces, guaranteeing sub-second execution without touching SQLite.</li>
+  <li><strong>External Payment SDK Isolation:</strong> <code>test_patterns_adapter.py</code> and <code>test_billing_service.py</code> mock <code>LegacyBkashSDK</code>, <code>MockCardProcessorSDK</code>, <code>CashDrawerSDK</code>, and <code>PaymentGateway</code> to verify failure handling (<code>PaymentFailedError</code>), cent conversion, and zero premature invoice settlement.</li>
+  <li><strong>Notification &amp; Event Bus Isolation:</strong> <code>test_patterns_factory.py</code> and <code>test_patterns_observer.py</code> inject mock SMTP/SMS clients and mock <code>ClinicObserver</code> / <code>ClinicEventSubject</code> doubles.</li>
+</ul>
+
+<h2>3.2 Black-Box Boundary &amp; Equivalence Test Matrix</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>Test ID</th><th>Target Rule</th><th>Input / Boundary</th><th>Expected Result</th><th>Technique &amp; Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>TC-BVA-01</td><td>Clinic Hours</td><td><code>time_slot = "08:59"</code> / <code>"21:30"</code></td><td><code>ValidationError</code> (400)</td><td>Boundary Value — <strong>PASS</strong></td></tr>
+    <tr><td>TC-BVA-02</td><td>Slot Uniqueness</td><td>Same <code>(doctor_id, date, slot)</code></td><td><code>ConflictError</code> (409)</td><td>Equivalence — <strong>PASS</strong></td></tr>
+    <tr><td>TC-BVA-03</td><td>Doctor Capacity</td><td><code>booked_today == daily_capacity</code></td><td><code>ConflictError</code> (409)</td><td>Boundary Value — <strong>PASS</strong></td></tr>
+    <tr><td>TC-BVA-04</td><td>Fee Validation</td><td><code>base_fee = -1.0</code> or <code>med_fee = -0.01</code></td><td><code>ValidationError</code> (400)</td><td>Boundary Value — <strong>PASS</strong></td></tr>
+    <tr><td>TC-EP-05</td><td>Senior Strategy</td><td><code>base=1000, med=200, SENIOR</code></td><td>Discount 200; Net 1000.0</td><td>Equivalence — <strong>PASS</strong></td></tr>
+    <tr><td>TC-EP-06</td><td>Insurance Copay</td><td><code>base=1000, med=500, INSURED</code></td><td>Covered 1050; Net 450.0</td><td>Equivalence — <strong>PASS</strong></td></tr>
+    <tr><td>TC-BVA-07</td><td>Payment Amount</td><td><code>amount_bdt = 0.0</code></td><td><code>ValidationError</code>; SDK uncalled</td><td>Boundary Value — <strong>PASS</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>3.3 Headless Firefox Selenium End-to-End Verification</h2>
+<p>
+  <code>tests/e2e/test_clinic_selenium.py</code> spins up a live Uvicorn ASGI server backed by an isolated SQLite database and drives <strong>Mozilla Firefox 160.0.1 (headless)</strong> through the full clinic lifecycle: checking Dashboard KPIs &rarr; registering a <code>SENIOR</code> patient &rarr; booking a slot &rarr; confirming duplicate-slot <code>#flash-error</code> rejection &rarr; recording diagnosis &amp; prescription &rarr; generating invoice &rarr; settling via bKash adapter &rarr; verifying Analytics audit logs &rarr; rendering Swagger UI at <code>/docs</code>.
+</p>
+
+<div class="keep-together">
+<h2>3.4 PyTest Execution &amp; Coverage Summary (37/37 Passed — 93.90% Coverage)</h2>
+<div class="term-box">======================== 37 passed, 1 warning in 5.59s =========================
+Name                                   Stmts   Miss  Cover
+----------------------------------------------------------
+app/api/routers/* (7 routers)             84      3    96%
+app/database.py                           39      3    92%
+app/domain/ (enums, exceptions, schemas) 155      0   100%
+app/main.py                               34      0   100%
+app/patterns/ (adapter, factory, obs, str)256     21    92%
+app/repositories/sqlite_repos.py         163      3    98%
+app/services/ (6 modules + container)    246     19    92%
+app/web/routes.py                         98     18    82%
+----------------------------------------------------------
+TOTAL                                   1099     67    94%  (Exact: 93.90%, Threshold: 85.0%)</div>
+</div>
+
+<!-- ==================== SECTION 4: NEW TOOL (SWAGGER/OPENAPI) ==================== -->
+<div class="page-break"></div>
+<h1>4. Self-Directed New Tool: Swagger / OpenAPI 3.1</h1>
+
+<h2>4.1 Selection Rationale &amp; Comparison with Alternatives</h2>
+<p>
+  Whereas Git/GitHub, process models, design patterns, unit testing, Selenium, and CI were part of the sessional framework, <strong>Swagger / OpenAPI 3.1</strong> was independently learned and applied as the project's self-directed engineering technique.
+</p>
+<table class="data-table">
+  <thead>
+    <tr><th>Dimension</th><th>Swagger / OpenAPI 3.1 (Chosen)</th><th>Manual Markdown / Exported Postman (Rejected)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Single Source of Truth</strong></td><td>Generated directly from Pydantic v2 schemas and FastAPI route signatures; impossible to fabricate types.</td><td>Maintained manually outside source code; routes, field constraints, and error payloads quickly go stale.</td></tr>
+    <tr><td><strong>Automated Verification</strong></td><td><code>test_openapi_contract.py</code> checks live <code>app.openapi()</code> matches versioned <code>docs/openapi.json</code> in CI.</td><td>No built-in CI schema drift detection when developers alter status codes or DTO fields.</td></tr>
+    <tr><td><strong>Interactive Testing</strong></td><td>Serves live Swagger UI (<code>/docs</code>) and ReDoc (<code>/redoc</code>) directly from the running server.</td><td>Requires external desktop client imports and manual environment variables.</td></tr>
+  </tbody>
+</table>
+
+<h2>4.2 Real Integration in CarePulse</h2>
+<ul>
+  <li>Defined strict Pydantic v2 validation rules (phone regexes, date/slot formats, fee bounds) and documented HTTP <code>400</code>, <code>402</code>, <code>404</code>, and <code>409</code> responses via <code>ErrorResponse</code> across all 12 API paths and 6 OpenAPI tags.</li>
+  <li>Added <code>scripts/export_openapi.py</code> producing the 1,764-line <code>docs/openapi.json</code> contract artifact and verified schema synchronization + Swagger/ReDoc UI availability inside <code>tests/unit/test_openapi_contract.py</code> and Selenium E2E tests.</li>
+</ul>
+
+<div class="figure-box">
+  <img src="evidence/screenshots/05_swagger_ui.png" alt="Live Swagger UI Screenshot">
+  <div class="figure-caption">Figure 4.1: Live CarePulse OpenAPI 3.1 Swagger UI rendered at <code>/docs</code> during Selenium E2E execution</div>
+</div>
+
+<!-- ==================== SECTION 5: LIVE PRODUCT SCREENSHOTS ==================== -->
+<div class="page-break"></div>
+<h1>5. Working Application Evidence</h1>
+<div class="figure-box">
+  <img src="evidence/screenshots/01_dashboard.png" alt="Dashboard Screenshot">
+  <div class="figure-caption">Figure 5.1: CarePulse Operations Dashboard showing persistent SQLite KPIs and Observer Notification Trail</div>
+</div>
+<div class="figure-box">
+  <img src="evidence/screenshots/03_billing_paid.png" alt="Billing Screenshot">
+  <div class="figure-caption">Figure 5.2: Strategy-based Senior Discount Invoice settled via bKash PaymentGateway Adapter</div>
+</div>
+
+<!-- ==================== SECTION 6: GIT WORKFLOW, MERGE CONFLICT & CI ==================== -->
+<div class="page-break"></div>
+<h1>6. Configuration Management (Git/GitHub) &amp; CI Evidence</h1>
+
+<h2>6.1 Branching Strategy &amp; Commit Graph</h2>
+<div class="figure-box" style="margin:4px 0 6px 0;">
+  <img src="diagrams/git_workflow.png" alt="Git Workflow Diagram" style="max-height:130px;">
+  <div class="figure-caption">Figure 6.1: Feature Branching, TDD Red-Green Commits, Merge Conflict Resolution &amp; PR Review Workflow</div>
+</div>
+
+<div class="term-box" style="font-size:7.2pt; line-height:1.22; padding:5px 8px; margin:4px 0 6px 0;">*   ebebda0 (HEAD -> main) Merge branch 'test/selenium-openapi-ci' into main
+|\  | * 78da9de test: add OpenAPI 3.1 contract tests, Selenium Firefox E2E suite, and GitHub Actions CI
+*   14c1df4 Merge branch 'feat/notifications-analytics-api' into main
+|\  | * 1b032b2 feat: add notification &amp; analytics modules, FastAPI OpenAPI routers, and Jinja2 web UI
+*   4bc2858 Merge branch 'feat/consultation-billing' into main
+|\  | * f17edf1 feat: implement consultation and billing services using Strategy and Adapter patterns
+|   | * cc28ad0 test(tdd): add failing unit tests for consultation and billing services
+*   1485af6 fix: resolve merge conflict combining slot collision and clinic operating hours validation
+|\  | * 89c0334 (feat/appointment-scheduling) feat: implement conflict-free appointment booking and cancellation tests
+* |   97c6c40 Merge branch 'fix/slot-overlap-guard' into main
+|\ \  | * 3deeafb (fix/slot-overlap-guard) fix: enforce clinic operating hours and daily capacity in slot validator
+* d18c33d feat: scaffold appointment scheduling service and validation hook</div>
+
+<h2 style="margin-top:8px;">6.2 Genuine Merge Conflict &amp; Resolution Note</h2>
+<p style="font-size:9.6pt;">
+  <strong>Conflict Cause:</strong> Branch <code>fix/slot-overlap-guard</code> modified <code>validate_slot_rules()</code> in <code>app/services/appointment_service.py</code> to enforce clinic operating hours (<code>09:00–20:00</code>) and doctor daily capacity, while branch <code>feat/appointment-scheduling</code> concurrently modified the exact same lines to enforce double-booking slot collision checks. Merging <code>feat/appointment-scheduling</code> after <code>fix/slot-overlap-guard</code> produced:
+</p>
+<pre style="font-size:7.5pt; padding:5px 8px; margin:4px 0;">Auto-merging app/services/appointment_service.py
+CONFLICT (content): Merge conflict in app/services/appointment_service.py
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+    if time_slot &lt; "09:00" or time_slot &gt; "20:00": ...
+    booked_today = appointment_repo.count_active_for_doctor_on_date(doctor.id, visit_date) ...
+=======
+    existing = appointment_repo.find_active_slot(doctor.id, visit_date, time_slot) ...
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/appointment-scheduling</pre>
+<p style="font-size:9.6pt;">
+  <strong>Resolution:</strong> Rather than choosing one branch with <code>--ours</code> or <code>--theirs</code>, both rule blocks were preserved in deterministic sequence (operating hours check &rarr; active slot collision check &rarr; daily capacity check), validated with updated mocked unit tests in <code>tests/unit/test_appointment_service.py</code> (24/24 passed), and committed as merge commit <code>1485af6</code>.
+</p>
+
+<h2 style="margin-top:8px;">6.3 Pull Request Review Protocol &amp; GitHub Actions CI</h2>
+<table class="data-table" style="font-size:8.6pt; margin:4px 0 6px 0;">
+  <thead>
+    <tr><th>PR Branch</th><th>Review Outcome</th><th>Technical Reason &amp; CI Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>feat/invoice-csv-export-draft</code> &rarr; <code>main</code></td>
+      <td><strong>Rejected / Changes Requested</strong></td>
+      <td>Initial draft CSV export lacked formula-injection prefix sanitization (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) and unit tests; rejected during review per <code>.github/PULL_REQUEST_TEMPLATE.md</code>.</td>
+    </tr>
+    <tr>
+      <td><code>feat/invoice-csv-export</code> &rarr; <code>main</code></td>
+      <td><strong>Accepted &amp; Merged</strong></td>
+      <td>Revised implementation added safe CSV cell neutralization, OpenAPI response schema, and TDD unit tests; passed Ruff lint, PyTest coverage, and Selenium E2E in CI.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="callout">
+  <strong>GitHub CI Pipeline (<code>.github/workflows/ci.yml</code>):</strong> Automatically executes two staged jobs on every push and Pull Request to <code>main</code>: (1) <code>lint-and-unit-integration</code> (Ruff lint + OpenAPI contract sync + PyTest unit/integration with &ge;85% coverage gate) and (2) <code>selenium-e2e</code> (headless Firefox + geckodriver end-to-end UI verification).
+</div>
+
+<!-- ==================== SECTION 7: LEARNING LOG & REFLECTION ESSAY ==================== -->
+<div class="page-break"></div>
+<h1>7. Self-Directed Learning Log &amp; Reflection Essay (CO4, PO12)</h1>
+
+<h2>7.1 Learning Log</h2>
+<table class="data-table">
+  <thead>
+    <tr><th>Date</th><th>Milestone</th><th>Learning Resource</th><th>Application &amp; Outcome</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Nov 24</td><td>OpenAPI 3.1 Specification Structure</td><td>OpenAPI 3.1 Spec &amp; Swagger Docs</td><td>Defined <code>ErrorResponse</code> and 6 router tags</td></tr>
+    <tr><td>Nov 25</td><td>FastAPI &amp; Pydantic v2 Contracts</td><td>FastAPI &amp; Pydantic Docs</td><td>Enforced field regex/bounds &amp; live <code>/docs</code> UI</td></tr>
+    <tr><td>Nov 26</td><td>Mocking Repos &amp; External SDKs</td><td>PyTest &amp; <code>unittest.mock</code> Docs</td><td>29 isolated unit tests with zero DB/network I/O</td></tr>
+    <tr><td>Nov 27</td><td>Selenium 4 Headless Firefox</td><td>Selenium Python Docs</td><td>7-step E2E journey + Swagger check in 4.2s</td></tr>
+    <tr><td>Nov 28</td><td>OpenAPI Drift Tests &amp; Actions CI</td><td>GitHub Actions &amp; Ruff Docs</td><td>37/37 tests passing at 93.90% coverage in CI</td></tr>
+    <tr><td>Nov 29</td><td>Git Conflict &amp; PR Review Flow</td><td>Pro Git Book &amp; GitHub Docs</td><td>Resolved conflict <code>1485af6</code>; Accepted &amp; Rejected PRs</td></tr>
+  </tbody>
+</table>
+
+<h2>7.2 Reflection Essay (548 Words)</h2>
+<div class="essay-box">
+  <p>
+    When designing CarePulse, a Smart Clinic Appointment and Billing System, my most consequential architectural decision was adopting <strong>Swagger and OpenAPI 3.1</strong> as my self-directed software engineering technique alongside a layered FastAPI and SQLite architecture. Earlier sessional labs taught me Git collaboration, GoF design patterns, and C++ unit testing with Google Test, yet left an integration gap whenever a backend API had to communicate unambiguously with web clients, QA testers, and external payment modules. Writing static Markdown documentation or manually exporting Postman collections inevitably drifts out of sync as routes evolve. By selecting contract-driven OpenAPI 3.1 through FastAPI and Pydantic v2, every REST endpoint's request constraints, HTTP status codes, and structured error schemas (<code>400</code>, <code>402</code>, <code>404</code>, <code>409</code>) become executable code that automatically renders interactive Swagger UI at <code>/docs</code> and exports a versioned <code>docs/openapi.json</code> specification.
+  </p>
+  <p>
+    Applying this stack across six cohesive modules introduced several concrete engineering challenges. The first challenge was <strong>schema drift and validation consistency</strong>. Early prototypes validated input only inside HTML forms, which risked bypassing constraints through direct REST calls. Moving validation into Pydantic schemas (<code>PatientCreate</code>, <code>AppointmentCreate</code>, <code>ConsultationCreate</code>) and adding <code>test_openapi_contract.py</code> to compare <code>app.openapi()</code> against <code>docs/openapi.json</code> forced every API change to remain synchronized with the published contract. A second challenge involved <strong>isolating external dependencies during Test-Driven Development</strong>. Payment providers such as bKash and Stripe-style card processors return incompatible payloads (<code>dict</code> versus integer-cent tuples), and SQLite persistence introduces stateful test coupling. Defining clean <code>PaymentGateway</code> adapters, <code>NotificationChannelFactory</code> abstractions, and Repository interfaces allowed me to inject strict <code>unittest.mock.Mock(spec=...)</code> doubles during unit tests, achieving fast sub-second TDD cycles before running real SQLite integration tests.
+  </p>
+  <p>
+    A third challenge occurred during <strong>browser automation and configuration management</strong>. Headless Firefox tests via Selenium initially failed due to race conditions after form redirects and driver resolution issues in isolated environments. Replacing arbitrary sleeps with explicit <code>WebDriverWait</code> assertions on <code>#flash-success</code> and <code>#flash-error</code> banners stabilized the end-to-end workflow across registration, conflict booking, consultation, bKash settlement, and Swagger UI rendering. Similarly, when <code>fix/slot-overlap-guard</code> (clinic hours <code>09:00–20:00</code> and daily capacity limits) collided with <code>feat/appointment-scheduling</code> (double-booking prevention) inside <code>validate_slot_rules()</code>, Git halted with a merge conflict. Inspecting the conflict markers carefully taught me to preserve both constraints cleanly and verify the merged behavior immediately against unit tests before committing.
+  </p>
+  <p>
+    Evaluating my learning resources honestly revealed clear strengths and trade-offs. The official OpenAPI 3.1 specification and FastAPI documentation provided authoritative, accurate schemas and dependency-injection patterns that prevented antipatterns. The PyTest and Selenium documentation offered reliable recipes for fixtures, parameterized boundaries, and headless browser waits. I also used AI coding assistance to accelerate UI template scaffolding, edge-case test brainstorming, and report formatting; however, reviewing its output critically taught me never to trust unverified snippets. Writing failing TDD assertions first and validating every route in live Swagger UI and Selenium caught subtle bugs—such as import ordering, form validation edge cases, and diagram layout scaling—that passive reading would have missed.
+  </p>
+  <p>
+    Building on these lessons, my realistic next skill to learn is <strong>containerized multi-environment deployment and automated API fuzzing</strong> using <strong>Docker</strong>, <strong>PostgreSQL with Alembic migrations</strong>, and <strong>Schemathesis</strong>. While SQLite and single-process CI served CarePulse effectively for a single-clinic MVP, production healthcare software demands reproducible database schema migrations, isolated container networking, and property-based OpenAPI fuzz testing to uncover unexpected edge-case failures before release. Mastering those tools is the logical next step from this sessional project toward production-grade software engineering.
+  </p>
+</div>
+
+<h2>7.3 AI Tools Usage Disclosure</h2>
+<p>
+  In accordance with CSE 3206 course policy, AI assistance was utilized for boilerplate Jinja2 template drafting, edge-case test brainstorming, and HTML/PDF report formatting. All domain logic, design pattern implementations, TDD test assertions, merge conflict resolutions, and OpenAPI contract verification scripts were reviewed, executed, and validated independently by the student (Roll <code>2203124</code>), who can explain every component during the live viva.
+</p>
+
+</body>
+</html>

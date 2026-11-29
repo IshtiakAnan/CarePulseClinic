@@ -1,0 +1,107 @@
+digraph CarePulseUML {
+    rankdir=TB;
+    fontname="Helvetica";
+    fontsize=12;
+    nodesep=0.22;
+    ranksep=0.45;
+    node [shape=record, fontname="Helvetica", fontsize=11, style=filled, fillcolor="#f8fafc", color="#334155"];
+    edge [fontname="Helvetica", fontsize=9, color="#475569"];
+
+    subgraph cluster_services {
+        label="Application Services & SQLite Repositories";
+        style=solid; color="#1e293b";
+        RegistryService [label="{RegistryService|+ register_patient()\l+ register_doctor()\l}"];
+        AppointmentService [label="{AppointmentService|+ book_appointment()\l+ cancel_appointment()\l}"];
+        ConsultationService [label="{ConsultationService|+ record_consultation()\l}"];
+        BillingService [label="{BillingService|+ generate_invoice()\l+ pay_invoice()\l}"];
+        NotificationService [label="{NotificationService|+ dispatch()\l+ handle_clinic_event()\l}"];
+        SQLiteRepos [label="{SQLite Repositories & DatabaseManager\n(patients, doctors, appointments, consultations, invoices, notifications)|+ init_schema()  + seed_demo_data()\l}"];
+    }
+
+    subgraph cluster_strategy {
+        label="Behavioral: Strategy (Billing)";
+        style=dashed; color="#0f766e"; fillcolor="#f0fdfa";
+        InvoiceCalculator [label="{InvoiceCalculator|- strategy: BillingStrategy|+ set_strategy()\l+ compute(base, med)\l}"];
+        BillingStrategy [label="{\<\<interface\>\>\nBillingStrategy|+ calculate(base, med)*\l}", fillcolor="#ccfbf1"];
+        StandardFeeStrategy [label="{StandardFeeStrategy|+ calculate()\l}"];
+        SeniorCitizenDiscountStrategy [label="{SeniorCitizenDiscountStrategy|- rate = 0.20|+ calculate()\l}"];
+        InsuranceCopayStrategy [label="{InsuranceCopayStrategy|- coverage = 0.70|+ calculate()\l}"];
+        FollowUpDiscountStrategy [label="{FollowUpDiscountStrategy|- rate = 0.50|+ calculate()\l}"];
+
+        InvoiceCalculator -> BillingStrategy [arrowhead=open, label="uses"];
+        StandardFeeStrategy -> BillingStrategy [arrowhead=empty, style=dashed];
+        SeniorCitizenDiscountStrategy -> BillingStrategy [arrowhead=empty, style=dashed];
+        InsuranceCopayStrategy -> BillingStrategy [arrowhead=empty, style=dashed];
+        FollowUpDiscountStrategy -> BillingStrategy [arrowhead=empty, style=dashed];
+    }
+
+    subgraph cluster_adapter {
+        label="Structural: Adapter (Payments)";
+        style=dashed; color="#0284c7"; fillcolor="#f0f9ff";
+        PaymentGateway [label="{\<\<interface\>\>\nPaymentGateway|+ charge(inv_id, bdt)*\l}", fillcolor="#e0f2fe"];
+        BkashGatewayAdapter [label="{BkashGatewayAdapter|- sdk: LegacyBkashSDK|+ charge()\l}"];
+        CardStripeGatewayAdapter [label="{CardStripeGatewayAdapter|- sdk: MockCardProcessorSDK|+ charge()\l}"];
+        CashGatewayAdapter [label="{CashGatewayAdapter|- sdk: CashDrawerSDK|+ charge()\l}"];
+        LegacyBkashSDK [label="{LegacyBkashSDK|+ send_trx()\l}", fillcolor="#fef3c7"];
+        MockCardProcessorSDK [label="{MockCardProcessorSDK|+ charge_cents()\l}", fillcolor="#fef3c7"];
+
+        BkashGatewayAdapter -> PaymentGateway [arrowhead=empty, style=dashed];
+        CardStripeGatewayAdapter -> PaymentGateway [arrowhead=empty, style=dashed];
+        CashGatewayAdapter -> PaymentGateway [arrowhead=empty, style=dashed];
+        BkashGatewayAdapter -> LegacyBkashSDK [arrowhead=vee, label="adapts"];
+        CardStripeGatewayAdapter -> MockCardProcessorSDK [arrowhead=vee, label="adapts"];
+    }
+
+    subgraph cluster_factory {
+        label="Creational: Factory Method (Notifications)";
+        style=dashed; color="#7c3aed"; fillcolor="#faf5ff";
+        NotificationChannelFactory [label="{\<\<abstract\>\>\nNotificationChannelFactory|+ create_channel()*\l+ notify()\l}", fillcolor="#f3e8ff"];
+        EmailChannelFactory [label="{EmailChannelFactory|+ create_channel()\l}"];
+        SMSChannelFactory [label="{SMSChannelFactory|+ create_channel()\l}"];
+        NotificationChannel [label="{\<\<interface\>\>\nNotificationChannel|+ deliver()*\l}", fillcolor="#f3e8ff"];
+        EmailChannel [label="{EmailChannel|+ deliver()\l}"];
+        SMSChannel [label="{SMSChannel|+ deliver()\l}"];
+
+        EmailChannelFactory -> NotificationChannelFactory [arrowhead=empty];
+        SMSChannelFactory -> NotificationChannelFactory [arrowhead=empty];
+        EmailChannel -> NotificationChannel [arrowhead=empty, style=dashed];
+        SMSChannel -> NotificationChannel [arrowhead=empty, style=dashed];
+        EmailChannelFactory -> EmailChannel [style=dotted, arrowhead=vee, label="creates"];
+        SMSChannelFactory -> SMSChannel [style=dotted, arrowhead=vee, label="creates"];
+    }
+
+    subgraph cluster_observer {
+        label="Behavioral: Observer (Events)";
+        style=dashed; color="#b45309"; fillcolor="#fffbeb";
+        ClinicEventBus [label="{ClinicEventBus|- observers: list|+ subscribe()\l+ notify(event)\l}"];
+        ClinicObserver [label="{\<\<interface\>\>\nClinicObserver|+ update(event)*\l}", fillcolor="#fef3c7"];
+        AuditTrailObserver [label="{AuditTrailObserver|+ update()\l}"];
+        PatientNotificationObserver [label="{PatientNotificationObserver|+ update()\l}"];
+        MetricsCounterObserver [label="{MetricsCounterObserver|+ update()\l}"];
+
+        ClinicEventBus -> ClinicObserver [arrowhead=vee, label="notifies"];
+        AuditTrailObserver -> ClinicObserver [arrowhead=empty, style=dashed];
+        PatientNotificationObserver -> ClinicObserver [arrowhead=empty, style=dashed];
+        MetricsCounterObserver -> ClinicObserver [arrowhead=empty, style=dashed];
+    }
+
+    RegistryService -> SQLiteRepos [arrowhead=vee];
+    AppointmentService -> SQLiteRepos [arrowhead=vee];
+    ConsultationService -> SQLiteRepos [arrowhead=vee];
+    BillingService -> SQLiteRepos [arrowhead=vee];
+    NotificationService -> SQLiteRepos [arrowhead=vee];
+
+    BillingService -> InvoiceCalculator [arrowhead=vee];
+    BillingService -> PaymentGateway [arrowhead=vee];
+    AppointmentService -> ClinicEventBus [arrowhead=vee];
+    ConsultationService -> ClinicEventBus [arrowhead=vee];
+    BillingService -> ClinicEventBus [arrowhead=vee];
+    AuditTrailObserver -> NotificationService [arrowhead=vee];
+    NotificationService -> NotificationChannelFactory [arrowhead=vee];
+
+    // Force crisp 3-tier vertical stacking: Services -> (Strategy + Adapter) -> (Factory + Observer)
+    SQLiteRepos -> InvoiceCalculator [style=invis];
+    SQLiteRepos -> BkashGatewayAdapter [style=invis];
+    BillingStrategy -> NotificationChannelFactory [style=invis];
+    LegacyBkashSDK -> ClinicEventBus [style=invis];
+}
