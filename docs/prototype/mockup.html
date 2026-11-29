@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CarePulse Clinic — Low-Fidelity UI Prototype Mock-up</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Courier New', monospace, sans-serif; }
+  body { margin: 0; padding: 24px; background: #f4f5f7; color: #1f2937; }
+  .wire-container { max-width: 1100px; margin: 0 auto; background: #fff; border: 2px dashed #4b5563; padding: 20px; }
+  .wire-badge { display: inline-block; border: 1px solid #111827; padding: 2px 8px; font-size: 11px; font-weight: bold; background: #fef3c7; margin-bottom: 10px; }
+  .wire-nav { display: flex; justify-content: space-between; align-items: center; border: 2px solid #374151; padding: 10px 16px; background: #e5e7eb; margin-bottom: 18px; }
+  .wire-links span { border: 1px solid #6b7280; padding: 4px 10px; margin-left: 6px; background: #fff; font-size: 12px; }
+  .wire-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .wire-kpi { border: 2px solid #374151; padding: 12px; background: #f9fafb; text-align: center; }
+  .wire-kpi .val { font-size: 22px; font-weight: bold; margin-top: 4px; }
+  .wire-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .wire-box { border: 2px solid #374151; padding: 14px; background: #fff; }
+  .wire-box h3 { margin-top: 0; border-bottom: 1px dashed #9ca3af; padding-bottom: 6px; font-size: 14px; }
+  .wire-field { border: 1px solid #9ca3af; padding: 7px 10px; margin: 8px 0; background: #f9fafb; font-size: 12px; color: #6b7280; }
+  .wire-btn { display: inline-block; border: 2px solid #111827; padding: 6px 14px; background: #d1d5db; font-weight: bold; font-size: 12px; margin-top: 6px; }
+  .wire-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .wire-table th, .wire-table td { border: 1px solid #6b7280; padding: 6px; text-align: left; }
+  .wire-table th { background: #e5e7eb; }
+</style>
+</head>
+<body>
+<div class="wire-container">
+  <div class="wire-badge">PROTOTYPE MOCK-UP v0.1 (SDLC PHASE 1 WIREFRAME)</div>
+  <div class="wire-nav">
+    <strong>[+] CarePulse Clinic Management</strong>
+    <div class="wire-links">
+      <span>Dashboard</span>
+      <span>Patients &amp; Doctors</span>
+      <span>Appointments</span>
+      <span>Consultations</span>
+      <span>Billing</span>
+      <span>Analytics</span>
+      <span>Swagger /docs</span>
+    </div>
+  </div>
+
+  <div class="wire-grid">
+    <div class="wire-kpi"><div>Total Patients</div><div class="val">[ 42 ]</div></div>
+    <div class="wire-kpi"><div>Active Doctors</div><div class="val">[ 08 ]</div></div>
+    <div class="wire-kpi"><div>Scheduled Visits</div><div class="val">[ 15 ]</div></div>
+    <div class="wire-kpi"><div>Paid Revenue</div><div class="val">[ BDT 18,400 ]</div></div>
+  </div>
+
+  <div class="wire-panels">
+    <div class="wire-box">
+      <h3>1. Book Appointment Slot (Wireframe)</h3>
+      <div class="wire-field">[ Dropdown: Select Patient (e.g., Rahim Uddin) ]</div>
+      <div class="wire-field">[ Dropdown: Select Doctor (e.g., Dr. Nadia Islam — Cardiology) ]</div>
+      <div class="wire-field">[ Date Picker: YYYY-MM-DD ] &nbsp; [ Time Slot: 10:30 ]</div>
+      <div class="wire-field">[ Input: Chief Complaint / Visit Reason ]</div>
+      <div class="wire-btn">[ Submit Booking ]</div>
+      <p style="font-size:11px; color:#4b5563;">* Validates operating hours (09:00-20:00) &amp; prevents double-booking</p>
+    </div>
+
+    <div class="wire-box">
+      <h3>2. Billing Strategy &amp; Payment Gateway (Wireframe)</h3>
+      <div class="wire-field">[ Select Completed Appointment #104 ]</div>
+      <div class="wire-field">[ Billing Strategy: Standard | Senior 20% Off | Insurance 70/30 | Follow-Up ]</div>
+      <div class="wire-field">[ Payment Method Adapter: bKash | Card (Stripe) | Cash ]</div>
+      <div class="wire-btn">[ Generate Invoice ]</div>
+      <div class="wire-btn">[ Process Payment ]</div>
+      <table class="wire-table">
+        <tr><th>Invoice</th><th>Strategy</th><th>Payable</th><th>Status</th></tr>
+        <tr><td>INV-104</td><td>SENIOR_DISCOUNT</td><td>800 BDT</td><td>PAID</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

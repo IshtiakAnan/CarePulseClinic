@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+.ruff_cache/
+.DS_Store
+geckodriver.log
+docs/evidence/*.tmp
