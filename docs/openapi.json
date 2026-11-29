@@ -782,6 +782,28 @@
         }
       }
     },
+    "/api/v1/invoices/export.csv": {
+      "get": {
+        "tags": [
+          "Billing & Payments"
+        ],
+        "summary": "Export invoices as a formula-safe CSV ledger",
+        "description": "Export clinic invoices as an RFC-4180 CSV attachment with formula-injection protection.",
+        "operationId": "export_invoices_csv_api_v1_invoices_export_csv_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/notifications": {
       "get": {
         "tags": [

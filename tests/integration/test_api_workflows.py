@@ -165,3 +165,17 @@ def test_api_lookup_and_cancellation_endpoints(api_client: TestClient):
     assert cancelled.json()["status"] == "CANCELLED"
     assert len(api_client.get("/api/v1/consultations").json()) == 0
     assert len(api_client.get("/api/v1/invoices").json()) == 0
+
+
+@pytest.mark.integration
+def test_invoice_csv_export_sanitizes_formula_prefixes(api_client: TestClient):
+    from app.api.routers.billing import _sanitize_csv_cell
+
+    assert _sanitize_csv_cell("=CMD()") == "'=CMD()"
+    assert _sanitize_csv_cell("+SUM(A1)") == "'+SUM(A1)"
+    assert _sanitize_csv_cell("Rahim Uddin") == "Rahim Uddin"
+
+    csv_resp = api_client.get("/api/v1/invoices/export.csv")
+    assert csv_resp.status_code == 200
+    assert "text/csv" in csv_resp.headers["content-type"]
+    assert "id,appointment_id,patient_name,strategy_used,net_payable,status" in csv_resp.text

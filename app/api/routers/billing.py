@@ -1,4 +1,8 @@
+import csv
+import io
+
 from fastapi import APIRouter, Depends, status
+from fastapi.responses import PlainTextResponse
 
 from app.api.deps import get_container
 from app.domain.schemas import ErrorResponse, InvoiceCreate, InvoiceOut, InvoicePayRequest
@@ -55,3 +59,41 @@ def list_invoices(
 ) -> list[InvoiceOut]:
     """Retrieve all clinic invoices ordered newest-first."""
     return container.billing.list_invoices()
+
+
+def _sanitize_csv_cell(value: object) -> str:
+    """Neutralize spreadsheet formula-injection prefixes in exported CSV fields."""
+    text = str(value)
+    if text and text[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return f"'{text}"
+    return text
+
+
+@router.get(
+    "/export.csv",
+    response_class=PlainTextResponse,
+    summary="Export invoices as a formula-safe CSV ledger",
+)
+def export_invoices_csv(
+    container: ServiceContainer = Depends(get_container),
+) -> PlainTextResponse:
+    """Export clinic invoices as an RFC-4180 CSV attachment with formula-injection protection."""
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["id", "appointment_id", "patient_name", "strategy_used", "net_payable", "status"])
+    for inv in container.billing.list_invoices():
+        writer.writerow(
+            [
+                inv.id,
+                inv.appointment_id,
+                _sanitize_csv_cell(inv.patient_name),
+                _sanitize_csv_cell(inv.strategy_used),
+                inv.net_payable,
+                inv.status.value,
+            ]
+        )
+    return PlainTextResponse(
+        content=buf.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="carepulse_invoices.csv"'},
+    )
