@@ -15,10 +15,18 @@ def validate_slot_rules(
     visit_date: str,
     time_slot: str,
 ) -> None:
-    """Validate scheduling constraints before creating an appointment."""
-    # Baseline rule placeholder extended on feature and hotfix branches.
+    """Validate clinic operating hours (09:00-20:00) and doctor daily capacity."""
     if not visit_date or not time_slot:
         raise ValidationError("Visit date and time slot are required")
+    if time_slot < "09:00" or time_slot > "20:00":
+        raise ValidationError(
+            f"Time slot '{time_slot}' is outside clinic operating hours (09:00-20:00)"
+        )
+    booked_today = appointment_repo.count_active_for_doctor_on_date(doctor.id, visit_date)
+    if booked_today >= doctor.daily_capacity:
+        raise ConflictError(
+            f"{doctor.full_name} reached daily capacity ({doctor.daily_capacity}) on {visit_date}"
+        )
 
 
 class AppointmentService:
