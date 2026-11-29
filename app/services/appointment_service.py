@@ -15,10 +15,14 @@ def validate_slot_rules(
     visit_date: str,
     time_slot: str,
 ) -> None:
-    """Validate scheduling constraints before creating an appointment."""
-    # Baseline rule placeholder extended on feature and hotfix branches.
+    """Prevent double-booking an active doctor time slot."""
     if not visit_date or not time_slot:
         raise ValidationError("Visit date and time slot are required")
+    existing = appointment_repo.find_active_slot(doctor.id, visit_date, time_slot)
+    if existing is not None:
+        raise ConflictError(
+            f"Doctor {doctor.full_name} already has an active appointment on {visit_date} at {time_slot}"
+        )
 
 
 class AppointmentService:
