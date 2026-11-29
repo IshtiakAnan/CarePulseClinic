@@ -1,0 +1,43 @@
+digraph GitWorkflow {
+    rankdir=TB;
+    fontname="Helvetica";
+    nodesep=0.30;
+    ranksep=0.40;
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#f8fafc", color="#334155"];
+    edge [fontname="Helvetica", fontsize=9, color="#475569"];
+
+    { rank=same;
+      c1 [label="main (root)\ndocs: SRS & Mockup", fillcolor="#dbeafe"];
+      c2 [label="feat/domain-and-patterns\nTDD Red -> Green (4 Patterns)", fillcolor="#dcfce7"];
+      m1 [label="Merge #1 into main", fillcolor="#bfdbfe"];
+      c3 [label="feat/registry-and-sqlite\nSQLite Repos + Registry", fillcolor="#dcfce7"];
+    }
+
+    { rank=same;
+      c4 [label="main\nAppointment Base", fillcolor="#dbeafe"];
+      f1 [label="fix/slot-overlap-guard\nOperating Hours & Daily Cap", fillcolor="#fef3c7"];
+      f2 [label="feat/appointment-scheduling\nDouble-Booking Slot Check", fillcolor="#dcfce7"];
+      mc [label="CONFLICT RESOLVED\nappointment_service.py\n(Both rules merged + tested)", fillcolor="#fee2e2", color="#dc2626"];
+    }
+
+    { rank=same;
+      c5 [label="feat/consultation-billing\nTDD Red -> Green", fillcolor="#dcfce7"];
+      c6 [label="feat/notifications-analytics-api\nFastAPI + Web UI", fillcolor="#dcfce7"];
+      c7 [label="test/selenium-openapi-ci\nOpenAPI + Firefox E2E + CI", fillcolor="#e0e7ff"];
+      c8 [label="docs/report-and-reflection\nUML + Report PDF + Essay", fillcolor="#f3e8ff"];
+    }
+
+    { rank=same;
+      pr1 [label="PR #1 (Rejected / Revised)\nfeat/invoice-csv-export-draft", fillcolor="#fee2e2"];
+      pr2 [label="PR #2 (Accepted + CI Green)\nfeat/invoice-csv-export", fillcolor="#dcfce7"];
+    }
+
+    c1 -> c2 -> m1 -> c3;
+    c3 -> c4;
+    c4 -> f1 -> mc;
+    c4 -> f2 -> mc;
+    mc -> c5;
+    c5 -> c6 -> c7 -> c8;
+    c8 -> pr1 [style=dashed, label="Review: Changes Requested"];
+    c8 -> pr2 [style=dashed, label="Review: Approved & Merged"];
+}

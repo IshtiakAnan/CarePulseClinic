@@ -1,0 +1,33 @@
+*   ebebda0 (HEAD -> docs/report-and-reflection, main) Merge branch 'test/selenium-openapi-ci' into main
+|\  
+| * 78da9de (test/selenium-openapi-ci) test: add OpenAPI 3.1 contract tests, Selenium Firefox E2E suite, and GitHub Actions CI
+|/  
+*   14c1df4 Merge branch 'feat/notifications-analytics-api' into main
+|\  
+| * 1b032b2 (feat/notifications-analytics-api) feat: add notification & analytics modules, FastAPI OpenAPI routers, and Jinja2 web UI
+|/  
+*   4bc2858 Merge branch 'feat/consultation-billing' into main
+|\  
+| * f17edf1 (feat/consultation-billing) feat: implement consultation and billing services using Strategy and Adapter patterns
+| * cc28ad0 test(tdd): add failing unit tests for consultation and billing services
+|/  
+*   1485af6 fix: resolve merge conflict combining slot collision and clinic operating hours validation
+|\  
+| * 89c0334 (feat/appointment-scheduling) feat: implement conflict-free appointment booking and cancellation tests
+* |   97c6c40 Merge branch 'fix/slot-overlap-guard' into main
+|\ \  
+| |/  
+|/|   
+| * 3deeafb (fix/slot-overlap-guard) fix: enforce clinic operating hours and daily capacity in slot validator
+|/  
+* d18c33d feat: scaffold appointment scheduling service and validation hook
+*   f802e2c Merge branch 'feat/registry-and-sqlite' into main
+|\  
+| * 8cde203 (feat/registry-and-sqlite) feat: add OpenAPI Pydantic schemas, SQLite persistence, and patient/doctor registry module
+|/  
+*   c5f6b24 Merge branch 'feat/domain-and-patterns' into main
+|\  
+| * 7a0e5d6 (feat/domain-and-patterns) feat: implement domain enums, exceptions, and 4 GoF design patterns
+| * 3042b77 test(tdd): add failing unit tests for Strategy, Adapter, Factory Method, and Observer patterns
+|/  
+* 2f3fb50 docs: add initial SRS, requirements, UI prototype mockup, and project scaffold
