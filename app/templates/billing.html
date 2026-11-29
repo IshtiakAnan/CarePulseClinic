@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Billing — CarePulse Clinic{% endblock %}
+{% block content %}
+<h1 class="page-title">Module 4: Strategy-Based Billing &amp; Payment Adapters</h1>
+
+<section class="card">
+  <h2>Generate Invoice for Completed Visit</h2>
+  {% if billable_appointments %}
+  <form id="invoice-form" action="/billing/generate" method="post">
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label for="bill_appt_id">Completed Appointment</label>
+        <select id="bill_appt_id" name="appointment_id" required>
+          {% for a in billable_appointments %}
+          <option value="{{ a.id }}">#{{ a.id }} — {{ a.patient_name }} ({{ a.doctor_name }}, {{ a.visit_date }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="bill_strategy">Billing Strategy (Empty = Auto by Patient Tier)</label>
+        <select id="bill_strategy" name="strategy_override">
+          <option value="">Auto-detect from Patient Tier</option>
+          {% for s in strategies %}
+          <option value="{{ s }}">{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button id="submit-invoice" type="submit">Generate Invoice</button>
+  </form>
+  {% else %}
+  <p>All completed appointments have already been invoiced.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Invoices &amp; Payment Settlement</h2>
+  <table id="invoices-table">
+    <thead>
+      <tr>
+        <th>Invoice</th>
+        <th>Appt #</th>
+        <th>Patient</th>
+        <th>Strategy</th>
+        <th>Base + Med</th>
+        <th>Discount / Ins</th>
+        <th>Net Payable</th>
+        <th>Status / Payment</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for inv in invoices %}
+      <tr>
+        <td>#{{ inv.id }}</td>
+        <td>#{{ inv.appointment_id }}</td>
+        <td>{{ inv.patient_name }}</td>
+        <td><span class="badge badge-info">{{ inv.strategy_used }}</span></td>
+        <td>{{ "%.0f"|format(inv.base_fee) }} + {{ "%.0f"|format(inv.medication_fee) }}</td>
+        <td>-{{ "%.0f"|format(inv.discount_amount) }} / -{{ "%.0f"|format(inv.insurance_covered) }}</td>
+        <td><strong>{{ "%.2f"|format(inv.net_payable) }} BDT</strong></td>
+        <td>
+          {% if inv.status.value == 'PAID' %}
+            <span class="badge badge-PAID">PAID ({{ inv.payment_method }}: {{ inv.transaction_id }})</span>
+          {% else %}
+            <form action="/billing/{{ inv.id }}/pay" method="post" style="display:flex; gap:6px; align-items:center;">
+              <select name="method" style="width:auto; padding:4px;">
+                {% for m in payment_methods %}
+                <option value="{{ m }}">{{ m }}</option>
+                {% endfor %}
+              </select>
+              <input name="payer_reference" value="01711223344" style="width:120px; padding:4px;">
+              <button type="submit" class="btn-sm pay-btn">Pay</button>
+            </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

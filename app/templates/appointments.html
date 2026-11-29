@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Appointments — CarePulse Clinic{% endblock %}
+{% block content %}
+<h1 class="page-title">Module 2: Conflict-Free Appointment Scheduling</h1>
+
+<section class="card">
+  <h2>Book Appointment Slot</h2>
+  <form id="appointment-form" action="/appointments/book" method="post">
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label for="appt_patient_id">Patient</label>
+        <select id="appt_patient_id" name="patient_id" required>
+          {% for p in patients %}
+          <option value="{{ p.id }}">{{ p.full_name }} ({{ p.tier.value }})</option>
+          {% endfor %}
+        </select>
+
+        <label for="appt_doctor_id">Doctor</label>
+        <select id="appt_doctor_id" name="doctor_id" required>
+          {% for d in doctors %}
+          <option value="{{ d.id }}">{{ d.full_name }} — {{ d.specialization }} ({{ d.consultation_fee }} BDT)</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label for="appt_visit_date">Visit Date</label>
+        <input id="appt_visit_date" name="visit_date" type="date" required value="2026-12-05">
+
+        <label for="appt_time_slot">Time Slot (Operating Hours: 09:00–20:00)</label>
+        <input id="appt_time_slot" name="time_slot" required value="10:30" placeholder="HH:MM">
+
+        <label for="appt_reason">Visit Reason</label>
+        <input id="appt_reason" name="reason" required value="General outpatient checkup">
+      </div>
+    </div>
+    <button id="submit-appointment" type="submit">Book Appointment</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>All Appointments</h2>
+  <table id="appointments-table">
+    <thead>
+      <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Slot</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for a in appointments %}
+      <tr>
+        <td>{{ a.id }}</td>
+        <td>{{ a.patient_name }}</td>
+        <td>{{ a.doctor_name }}</td>
+        <td>{{ a.visit_date }}</td>
+        <td>{{ a.time_slot }}</td>
+        <td>{{ a.reason }}</td>
+        <td><span class="badge badge-{{ a.status.value }}">{{ a.status.value }}</span></td>
+        <td>
+          {% if a.status.value == 'SCHEDULED' %}
+          <form action="/appointments/{{ a.id }}/cancel" method="post" style="display:inline;">
+            <button type="submit" class="btn-danger">Cancel</button>
+          </form>
+          {% else %}
+          —
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

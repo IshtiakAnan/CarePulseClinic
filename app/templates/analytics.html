@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Analytics — CarePulse Clinic{% endblock %}
+{% block content %}
+<h1 class="page-title">Modules 5 &amp; 6: Clinic Analytics &amp; Audit Notifications</h1>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Billed</div>
+    <div class="kpi-value">{{ "%.2f"|format(summary.total_billed_bdt) }} BDT</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Collected</div>
+    <div class="kpi-value">{{ "%.2f"|format(summary.total_collected_bdt) }} BDT</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Outstanding</div>
+    <div class="kpi-value">{{ "%.2f"|format(summary.outstanding_bdt) }} BDT</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Completed / Cancelled</div>
+    <div class="kpi-value">{{ summary.completed_appointments }} / {{ summary.cancelled_appointments }}</div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Doctor Workload &amp; Utilization</h2>
+  <table>
+    <thead>
+      <tr><th>Doctor</th><th>Specialization</th><th>Total Visits</th><th>Completed Visits</th></tr>
+    </thead>
+    <tbody>
+      {% for u in summary.doctor_utilization %}
+      <tr>
+        <td>{{ u.doctor_name }}</td>
+        <td>{{ u.specialization }}</td>
+        <td>{{ u.total_appointments }}</td>
+        <td>{{ u.completed_appointments }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Persistent Notification &amp; Audit Event Log</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Event</th><th>Entity</th><th>Channel</th><th>Recipient</th><th>Message</th><th>Ref</th></tr>
+    </thead>
+    <tbody>
+      {% for n in notifications %}
+      <tr>
+        <td>{{ n.id }}</td>
+        <td><span class="badge badge-info">{{ n.event_type }}</span></td>
+        <td>#{{ n.entity_id }}</td>
+        <td>{{ n.channel }}</td>
+        <td>{{ n.recipient }}</td>
+        <td>{{ n.message }}</td>
+        <td><code>{{ n.external_ref }}</code></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,7 +1,7 @@
+import uuid
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any
-import uuid
 
 from app.domain.enums import ChannelType
 from app.domain.exceptions import ValidationError

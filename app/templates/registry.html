@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Registry — CarePulse Clinic{% endblock %}
+{% block content %}
+<h1 class="page-title">Module 1: Patient &amp; Doctor Registry</h1>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Register New Patient</h2>
+    <form id="patient-form" action="/registry/patients" method="post">
+      <label for="patient_full_name">Full Name</label>
+      <input id="patient_full_name" name="full_name" required placeholder="e.g. Ayesha Akter">
+
+      <label for="patient_phone">Phone Number</label>
+      <input id="patient_phone" name="phone" required placeholder="01711009988">
+
+      <label for="patient_age">Age</label>
+      <input id="patient_age" name="age" type="number" min="0" max="120" required value="30">
+
+      <label for="patient_tier">Billing Tier</label>
+      <select id="patient_tier" name="tier">
+        {% for t in tiers %}
+        <option value="{{ t }}">{{ t }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="patient_email">Email (Optional)</label>
+      <input id="patient_email" name="email" placeholder="ayesha@example.com">
+
+      <button id="submit-patient" type="submit">Register Patient</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Register Clinic Doctor</h2>
+    <form id="doctor-form" action="/registry/doctors" method="post">
+      <label for="doctor_full_name">Doctor Name</label>
+      <input id="doctor_full_name" name="full_name" required placeholder="Dr. Tariq Rahman">
+
+      <label for="doctor_spec">Specialization</label>
+      <input id="doctor_spec" name="specialization" required placeholder="Orthopedics">
+
+      <label for="doctor_license">BMDC License Code</label>
+      <input id="doctor_license" name="license_code" required placeholder="BMDC-99210">
+
+      <label for="doctor_fee">Consultation Fee (BDT)</label>
+      <input id="doctor_fee" name="consultation_fee" type="number" step="0.01" required value="1000">
+
+      <label for="doctor_cap">Daily Capacity</label>
+      <input id="doctor_cap" name="daily_capacity" type="number" min="1" max="50" required value="12">
+
+      <button id="submit-doctor" type="submit">Register Doctor</button>
+    </form>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Registered Patients</h2>
+  <form method="get" action="/registry" style="display:flex; gap:10px; margin-bottom:12px;">
+    <input name="q" value="{{ q }}" placeholder="Search patient by name or phone..." style="max-width:340px;">
+    <button type="submit" class="btn-sm" style="margin-top:0;">Search</button>
+  </form>
+  <table id="patients-table">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Phone</th><th>Age</th><th>Tier</th><th>Email</th></tr>
+    </thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.full_name }}</td>
+        <td>{{ p.phone }}</td>
+        <td>{{ p.age }}</td>
+        <td><span class="badge badge-info">{{ p.tier.value }}</span></td>
+        <td>{{ p.email }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>Clinic Doctors</h2>
+  <table id="doctors-table">
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Specialization</th><th>License</th><th>Fee (BDT)</th><th>Daily Cap</th></tr>
+    </thead>
+    <tbody>
+      {% for d in doctors %}
+      <tr>
+        <td>{{ d.id }}</td>
+        <td>{{ d.full_name }}</td>
+        <td>{{ d.specialization }}</td>
+        <td>{{ d.license_code }}</td>
+        <td>{{ "%.2f"|format(d.consultation_fee) }}</td>
+        <td>{{ d.daily_capacity }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
