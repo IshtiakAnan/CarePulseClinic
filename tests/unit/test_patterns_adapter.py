@@ -2,12 +2,16 @@ from unittest.mock import Mock
 
 import pytest
 
+from app.domain.enums import PaymentMethod
 from app.domain.exceptions import PaymentFailedError, ValidationError
 from app.patterns.adapter import (
     BkashGatewayAdapter,
     CardStripeGatewayAdapter,
+    CashDrawerSDK,
+    CashGatewayAdapter,
     LegacyBkashSDK,
     MockCardProcessorSDK,
+    resolve_payment_gateway,
 )
 
 
@@ -62,3 +66,21 @@ def test_payment_adapter_rejects_non_positive_amount():
     with pytest.raises(ValidationError):
         adapter.charge(invoice_id=1, amount_bdt=0.0)
     mock_sdk.send_trx.assert_not_called()
+
+
+@pytest.mark.unit
+def test_card_failure_and_cash_adapter_and_resolver():
+    failing_card = Mock(spec=MockCardProcessorSDK)
+    failing_card.charge_cents.return_value = (False, "Card expired")
+    with pytest.raises(PaymentFailedError, match="Card expired"):
+        CardStripeGatewayAdapter(sdk=failing_card).charge(invoice_id=8, amount_bdt=400.0)
+
+    mock_cash = Mock(spec=CashDrawerSDK)
+    mock_cash.record_cash.return_value = "CASH-INV-8-400"
+    receipt = CashGatewayAdapter(sdk=mock_cash).charge(invoice_id=8, amount_bdt=400.0)
+    assert receipt.provider == "CASH"
+    assert receipt.transaction_id == "CASH-INV-8-400"
+
+    assert isinstance(resolve_payment_gateway(PaymentMethod.BKASH), BkashGatewayAdapter)
+    assert isinstance(resolve_payment_gateway(PaymentMethod.CARD), CardStripeGatewayAdapter)
+    assert isinstance(resolve_payment_gateway(PaymentMethod.CASH), CashGatewayAdapter)

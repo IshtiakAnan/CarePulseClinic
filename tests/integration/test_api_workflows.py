@@ -127,3 +127,41 @@ def test_web_ui_pages_render_and_cancellation_flow(tmp_path):
     health = client.get("/health")
     assert health.status_code == 200
     assert health.json()["status"] == "ok"
+
+
+@pytest.mark.integration
+def test_api_lookup_and_cancellation_endpoints(api_client: TestClient):
+    p = api_client.post(
+        "/api/v1/patients",
+        json={"full_name": "Imran Khan", "phone": "01733445566", "age": 34, "tier": "REGULAR"},
+    ).json()
+    d = api_client.post(
+        "/api/v1/doctors",
+        json={
+            "full_name": "Dr. Rupa",
+            "specialization": "Dermatology",
+            "license_code": "BMDC-33221",
+            "consultation_fee": 700.0,
+        },
+    ).json()
+
+    assert api_client.get(f"/api/v1/patients/{p['id']}").status_code == 200
+    assert api_client.get("/api/v1/patients/9999").status_code == 404
+    assert api_client.get(f"/api/v1/doctors/{d['id']}").status_code == 200
+    assert api_client.get("/api/v1/doctors/9999").status_code == 404
+
+    appt = api_client.post(
+        "/api/v1/appointments",
+        json={
+            "patient_id": p["id"],
+            "doctor_id": d["id"],
+            "visit_date": "2026-12-15",
+            "time_slot": "12:00",
+            "reason": "Rash",
+        },
+    ).json()
+    cancelled = api_client.post(f"/api/v1/appointments/{appt['id']}/cancel")
+    assert cancelled.status_code == 200
+    assert cancelled.json()["status"] == "CANCELLED"
+    assert len(api_client.get("/api/v1/consultations").json()) == 0
+    assert len(api_client.get("/api/v1/invoices").json()) == 0

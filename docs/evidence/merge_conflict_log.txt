@@ -1,0 +1,45 @@
+Auto-merging app/services/appointment_service.py
+CONFLICT (content): Merge conflict in app/services/appointment_service.py
+Automatic merge failed; fix conflicts and then commit the result.
+=== GIT STATUS ===
+UU app/services/appointment_service.py
+A  tests/unit/test_appointment_service.py
+?? docs/assets/
+?? docs/evidence/
+=== CONFLICT MARKERS ===
+
+
+def validate_slot_rules(
+    appointment_repo: AppointmentRepository,
+    doctor: DoctorOut,
+    visit_date: str,
+    time_slot: str,
+) -> None:
+<<<<<<< HEAD
+    """Validate clinic operating hours (09:00-20:00) and doctor daily capacity."""
+    if not visit_date or not time_slot:
+        raise ValidationError("Visit date and time slot are required")
+    if time_slot < "09:00" or time_slot > "20:00":
+        raise ValidationError(
+            f"Time slot '{time_slot}' is outside clinic operating hours (09:00-20:00)"
+        )
+    booked_today = appointment_repo.count_active_for_doctor_on_date(doctor.id, visit_date)
+    if booked_today >= doctor.daily_capacity:
+        raise ConflictError(
+            f"{doctor.full_name} reached daily capacity ({doctor.daily_capacity}) on {visit_date}"
+=======
+    """Prevent double-booking an active doctor time slot."""
+    if not visit_date or not time_slot:
+        raise ValidationError("Visit date and time slot are required")
+    existing = appointment_repo.find_active_slot(doctor.id, visit_date, time_slot)
+    if existing is not None:
+        raise ConflictError(
+            f"Doctor {doctor.full_name} already has an active appointment on {visit_date} at {time_slot}"
+>>>>>>> feat/appointment-scheduling
+        )
+
+
+class AppointmentService:
+    """Module 2: Schedules, lists, and cancels outpatient clinic appointments."""
+
+    def __init__(

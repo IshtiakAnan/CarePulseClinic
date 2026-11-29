@@ -1,0 +1,97 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /home/anan/Projects/CarePulseClinic/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/anan/Projects/CarePulseClinic
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, anyio-4.16.0
+collecting ... collected 37 items
+
+tests/e2e/test_clinic_selenium.py::test_selenium_end_to_end_clinic_workflow_and_swagger_ui PASSED [  2%]
+tests/integration/test_api_workflows.py::test_full_outpatient_lifecycle_via_rest_api PASSED [  5%]
+tests/integration/test_api_workflows.py::test_web_ui_pages_render_and_cancellation_flow PASSED [  8%]
+tests/integration/test_api_workflows.py::test_api_lookup_and_cancellation_endpoints PASSED [ 10%]
+tests/integration/test_sqlite_persistence.py::test_sqlite_data_persists_across_database_manager_reconnections PASSED [ 13%]
+tests/unit/test_analytics_service.py::test_analytics_summary_aggregates_revenue_and_statuses_with_mocks PASSED [ 16%]
+tests/unit/test_appointment_service.py::test_book_appointment_emits_observer_event_with_mocked_dependencies PASSED [ 18%]
+tests/unit/test_appointment_service.py::test_book_appointment_rejects_double_booked_slot PASSED [ 21%]
+tests/unit/test_appointment_service.py::test_cancel_appointment_guards_completed_visits PASSED [ 24%]
+tests/unit/test_appointment_service.py::test_book_appointment_rejects_outside_clinic_hours_and_full_capacity PASSED [ 27%]
+tests/unit/test_billing_service.py::test_generate_invoice_uses_patient_senior_tier_strategy PASSED [ 29%]
+tests/unit/test_billing_service.py::test_pay_invoice_delegates_to_mocked_gateway_and_emits_event PASSED [ 32%]
+tests/unit/test_billing_service.py::test_pay_invoice_does_not_mark_paid_if_gateway_fails_or_already_paid PASSED [ 35%]
+tests/unit/test_consultation_service.py::test_record_consultation_calculates_medication_fee_and_completes_appointment PASSED [ 37%]
+tests/unit/test_consultation_service.py::test_record_consultation_rejects_cancelled_or_missing_appointment PASSED [ 40%]
+tests/unit/test_openapi_contract.py::test_openapi_spec_is_valid_documented_and_synced PASSED [ 43%]
+tests/unit/test_openapi_contract.py::test_swagger_and_redoc_endpoints_serve_ui PASSED [ 45%]
+tests/unit/test_patterns_adapter.py::test_bkash_adapter_translates_interface_and_mocks_sdk PASSED [ 48%]
+tests/unit/test_patterns_adapter.py::test_bkash_adapter_raises_payment_failed_when_sdk_rejects PASSED [ 51%]
+tests/unit/test_patterns_adapter.py::test_card_adapter_converts_bdt_to_integer_cents PASSED [ 54%]
+tests/unit/test_patterns_adapter.py::test_payment_adapter_rejects_non_positive_amount PASSED [ 56%]
+tests/unit/test_patterns_adapter.py::test_card_failure_and_cash_adapter_and_resolver PASSED [ 59%]
+tests/unit/test_patterns_factory.py::test_factory_method_creates_expected_channel_types PASSED [ 62%]
+tests/unit/test_patterns_factory.py::test_sms_factory_uses_injected_mock_gateway PASSED [ 64%]
+tests/unit/test_patterns_factory.py::test_email_factory_uses_injected_mock_smtp_client PASSED [ 67%]
+tests/unit/test_patterns_observer.py::test_event_bus_notifies_all_subscribed_observers PASSED [ 70%]
+tests/unit/test_patterns_observer.py::test_event_bus_unsubscribe_and_deduplication PASSED [ 72%]
+tests/unit/test_patterns_observer.py::test_audit_trail_and_metrics_observers_record_events PASSED [ 75%]
+tests/unit/test_patterns_strategy.py::test_standard_fee_strategy_computes_full_total PASSED [ 78%]
+tests/unit/test_patterns_strategy.py::test_senior_citizen_strategy_applies_20_percent_discount_on_consultation PASSED [ 81%]
+tests/unit/test_patterns_strategy.py::test_insurance_copay_strategy_covers_70_percent_of_total PASSED [ 83%]
+tests/unit/test_patterns_strategy.py::test_runtime_strategy_switching_on_calculator PASSED [ 86%]
+tests/unit/test_patterns_strategy.py::test_negative_fees_raise_validation_error[-1.0-0.0] PASSED [ 89%]
+tests/unit/test_patterns_strategy.py::test_negative_fees_raise_validation_error[500.0--0.01] PASSED [ 91%]
+tests/unit/test_patterns_strategy.py::test_resolve_billing_strategy_rejects_unknown_code PASSED [ 94%]
+tests/unit/test_registry_service.py::test_register_patient_rejects_duplicate_phone_using_mock_repo PASSED [ 97%]
+tests/unit/test_registry_service.py::test_register_doctor_success_and_missing_lookup_raises_not_found PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/anan/Projects/CarePulseClinic/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.14-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+app/api/__init__.py                        0      0   100%
+app/api/deps.py                            4      0   100%
+app/api/routers/__init__.py                0      0   100%
+app/api/routers/analytics.py               8      0   100%
+app/api/routers/appointments.py           15      1    93%   42
+app/api/routers/billing.py                14      0   100%
+app/api/routers/consultations.py          11      0   100%
+app/api/routers/doctors.py                14      1    93%   35
+app/api/routers/notifications.py           8      0   100%
+app/api/routers/patients.py               14      1    93%   35
+app/config.py                              8      0   100%
+app/database.py                           39      3    92%   104-106
+app/domain/__init__.py                     0      0   100%
+app/domain/enums.py                       25      0   100%
+app/domain/exceptions.py                  10      0   100%
+app/domain/schemas.py                    120      0   100%
+app/main.py                               34      0   100%
+app/patterns/__init__.py                   0      0   100%
+app/patterns/adapter.py                   70      8    89%   33, 42-44, 51, 88, 114, 134
+app/patterns/factory.py                   65      6    91%   40, 77-78, 136-138
+app/patterns/observer.py                  51      3    94%   78, 81-82
+app/patterns/strategy.py                  70      4    94%   53, 76, 100, 124
+app/repositories/__init__.py               0      0   100%
+app/repositories/interfaces.py            10      0   100%
+app/repositories/sqlite_repos.py         163      3    98%   101-102, 150
+app/services/__init__.py                   0      0   100%
+app/services/analytics_service.py         22      0   100%
+app/services/appointment_service.py       50      4    92%   20, 55, 58, 95
+app/services/billing_service.py           61      9    85%   28-31, 58, 60, 62, 69, 123
+app/services/consultation_service.py      32      5    84%   34, 57-60
+app/services/container.py                 32      0   100%
+app/services/notification_service.py      22      0   100%
+app/services/registry_service.py          29      1    97%   31
+app/web/__init__.py                        0      0   100%
+app/web/routes.py                         98     18    82%   94-95, 107-119, 170-174, 225-226, 266-267, 283-284
+--------------------------------------------------------------------
+TOTAL                                   1099     67    94%
+Required test coverage of 85.0% reached. Total coverage: 93.90%
+======================== 37 passed, 1 warning in 5.59s =========================
