@@ -1,4 +1,8 @@
+import csv
+import io
+
 from fastapi import APIRouter, Depends, status
+from fastapi.responses import PlainTextResponse
 
 from app.api.deps import get_container
 from app.domain.schemas import ErrorResponse, InvoiceCreate, InvoiceOut, InvoicePayRequest
@@ -55,3 +59,16 @@ def list_invoices(
 ) -> list[InvoiceOut]:
     """Retrieve all clinic invoices ordered newest-first."""
     return container.billing.list_invoices()
+
+
+@router.get("/export.csv", response_class=PlainTextResponse)
+def export_invoices_csv_draft(
+    container: ServiceContainer = Depends(get_container),
+) -> PlainTextResponse:
+    """Draft CSV export (intentionally missing formula-injection escaping for PR review)."""
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["id", "patient_name", "strategy_used", "net_payable", "status"])
+    for inv in container.billing.list_invoices():
+        writer.writerow([inv.id, inv.patient_name, inv.strategy_used, inv.net_payable, inv.status.value])
+    return PlainTextResponse(content=buf.getvalue(), media_type="text/csv")
