@@ -15,12 +15,17 @@ def validate_slot_rules(
     visit_date: str,
     time_slot: str,
 ) -> None:
-    """Validate clinic operating hours (09:00-20:00) and doctor daily capacity."""
+    """Enforce clinic hours (09:00-20:00), slot uniqueness, and doctor daily capacity."""
     if not visit_date or not time_slot:
         raise ValidationError("Visit date and time slot are required")
     if time_slot < "09:00" or time_slot > "20:00":
         raise ValidationError(
             f"Time slot '{time_slot}' is outside clinic operating hours (09:00-20:00)"
+        )
+    existing = appointment_repo.find_active_slot(doctor.id, visit_date, time_slot)
+    if existing is not None:
+        raise ConflictError(
+            f"Doctor {doctor.full_name} already has an active appointment on {visit_date} at {time_slot}"
         )
     booked_today = appointment_repo.count_active_for_doctor_on_date(doctor.id, visit_date)
     if booked_today >= doctor.daily_capacity:
