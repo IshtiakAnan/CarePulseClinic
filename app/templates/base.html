@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CarePulse Clinic{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/">CarePulse Clinic</a>
+    <nav class="nav-links">
+      <a href="/" class="{% if active_tab == 'dashboard' %}active{% endif %}">Dashboard</a>
+      <a href="/registry" class="{% if active_tab == 'registry' %}active{% endif %}">Patients &amp; Doctors</a>
+      <a href="/appointments" class="{% if active_tab == 'appointments' %}active{% endif %}">Appointments</a>
+      <a href="/consultations" class="{% if active_tab == 'consultations' %}active{% endif %}">Consultations</a>
+      <a href="/billing" class="{% if active_tab == 'billing' %}active{% endif %}">Billing</a>
+      <a href="/analytics" class="{% if active_tab == 'analytics' %}active{% endif %}">Analytics</a>
+      <a href="/docs" class="swagger-link" target="_blank">Swagger API Docs</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% if msg %}
+      <div id="flash-success" class="alert alert-success">{{ msg }}</div>
+    {% endif %}
+    {% if err %}
+      <div id="flash-error" class="alert alert-error">{{ err }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

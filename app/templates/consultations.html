@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Consultations — CarePulse Clinic{% endblock %}
+{% block content %}
+<h1 class="page-title">Module 3: Clinical Consultations &amp; Prescriptions</h1>
+
+<section class="card">
+  <h2>Record Consultation for Scheduled Appointment</h2>
+  {% if scheduled_appointments %}
+  <form id="consultation-form" action="/consultations/record" method="post">
+    <label for="consult_appt_id">Scheduled Appointment</label>
+    <select id="consult_appt_id" name="appointment_id" required>
+      {% for a in scheduled_appointments %}
+      <option value="{{ a.id }}">#{{ a.id }} — {{ a.patient_name }} with {{ a.doctor_name }} ({{ a.visit_date }} {{ a.time_slot }})</option>
+      {% endfor %}
+    </select>
+
+    <label for="consult_vitals">Patient Vitals</label>
+    <input id="consult_vitals" name="vitals" required value="BP 120/80, Temp 98.6F, Pulse 76">
+
+    <label for="consult_diagnosis">Diagnosis Notes</label>
+    <input id="consult_diagnosis" name="diagnosis" required placeholder="e.g. Acute viral pharyngitis">
+
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label for="consult_med_name">Prescribed Medicine (Optional)</label>
+        <input id="consult_med_name" name="medicine_name" placeholder="e.g. Napa Extra 500mg">
+      </div>
+      <div>
+        <label for="consult_med_dosage">Dosage &amp; Cost (BDT)</label>
+        <div style="display:flex; gap:8px;">
+          <input id="consult_med_dosage" name="dosage" placeholder="1+0+1 x 5d">
+          <input id="consult_med_cost" name="medicine_cost" type="number" step="0.01" min="0" value="150">
+        </div>
+      </div>
+    </div>
+
+    <button id="submit-consultation" type="submit">Save Consultation &amp; Complete Visit</button>
+  </form>
+  {% else %}
+  <p>No scheduled appointments awaiting consultation. <a href="/appointments">Book an appointment first</a>.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Recorded Consultations</h2>
+  <table id="consultations-table">
+    <thead>
+      <tr><th>ID</th><th>Appointment #</th><th>Vitals</th><th>Diagnosis</th><th>Prescriptions</th><th>Medication Fee</th></tr>
+    </thead>
+    <tbody>
+      {% for c in consultations %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>#{{ c.appointment_id }}</td>
+        <td>{{ c.vitals }}</td>
+        <td>{{ c.diagnosis }}</td>
+        <td>
+          {% for item in c.prescriptions %}
+          <div>{{ item.medicine_name }} ({{ item.dosage }}) — {{ item.cost }} BDT</div>
+          {% endfor %}
+          {% if not c.prescriptions %}None{% endif %}
+        </td>
+        <td>{{ "%.2f"|format(c.medication_fee) }} BDT</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

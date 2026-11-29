@@ -1,6 +1,6 @@
+import uuid
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-import uuid
 
 from app.domain.enums import PaymentMethod
 from app.domain.exceptions import PaymentFailedError, ValidationError

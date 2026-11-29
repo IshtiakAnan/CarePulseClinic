@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — CarePulse Clinic{% endblock %}
+{% block content %}
+<h1 class="page-title">Clinic Operations Dashboard</h1>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Registered Patients</div>
+    <div class="kpi-value" id="kpi-patients">{{ summary.total_patients }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Active Doctors</div>
+    <div class="kpi-value" id="kpi-doctors">{{ summary.total_doctors }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Scheduled Visits</div>
+    <div class="kpi-value" id="kpi-scheduled">{{ summary.scheduled_appointments }}</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Collected Revenue</div>
+    <div class="kpi-value" id="kpi-collected">{{ "%.2f"|format(summary.total_collected_bdt) }} BDT</div>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Recent Appointments</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Patient</th><th>Doctor</th><th>Slot</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for a in appointments %}
+        <tr>
+          <td>{{ a.id }}</td>
+          <td>{{ a.patient_name }}</td>
+          <td>{{ a.doctor_name }}</td>
+          <td>{{ a.visit_date }} {{ a.time_slot }}</td>
+          <td><span class="badge badge-{{ a.status.value }}">{{ a.status.value }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a class="btn" href="/appointments">Manage Appointments</a>
+  </section>
+
+  <section class="card">
+    <h2>Recent Observer Notifications &amp; Audit Trail</h2>
+    <table>
+      <thead>
+        <tr><th>Event</th><th>Channel</th><th>Recipient</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        {% for n in notifications %}
+        <tr>
+          <td><span class="badge badge-info">{{ n.event_type }}</span></td>
+          <td>{{ n.channel }}</td>
+          <td>{{ n.recipient }}</td>
+          <td>{{ n.message }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a class="btn" href="/analytics">View Full Analytics &amp; Audit</a>
+  </section>
+</div>
+{% endblock %}
