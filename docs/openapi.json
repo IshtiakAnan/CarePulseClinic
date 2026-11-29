@@ -1,0 +1,1764 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CarePulse Smart Clinic API",
+    "description": "CarePulse Smart Clinic Appointment, Consultation & Billing System built for RUET CSE 3206 Software Engineering Sessional with OpenAPI 3.1 contracts.",
+    "contact": {
+      "name": "Ishtiak Ahmad Anan (Roll 2203124)",
+      "email": "ishtiakahmadanan@gmail.com"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/patients": {
+      "post": {
+        "tags": [
+          "Patients & Doctors"
+        ],
+        "summary": "Register a new clinic patient",
+        "description": "Create a persistent patient record with tier-based billing eligibility.",
+        "operationId": "register_patient_api_v1_patients_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatientCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate patient phone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Patients & Doctors"
+        ],
+        "summary": "List or search registered patients",
+        "description": "Retrieve patients ordered newest-first, optionally filtered by query string.",
+        "operationId": "list_patients_api_v1_patients_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Search substring for patient name or phone",
+              "title": "Q"
+            },
+            "description": "Search substring for patient name or phone"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PatientOut"
+                  },
+                  "title": "Response List Patients Api V1 Patients Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/patients/{patient_id}": {
+      "get": {
+        "tags": [
+          "Patients & Doctors"
+        ],
+        "summary": "Fetch patient details by ID",
+        "description": "Retrieve a single patient record by primary ID.",
+        "operationId": "get_patient_api_v1_patients__patient_id__get",
+        "parameters": [
+          {
+            "name": "patient_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Patient Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Patient not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/doctors": {
+      "post": {
+        "tags": [
+          "Patients & Doctors"
+        ],
+        "summary": "Register a clinic doctor",
+        "description": "Create a doctor profile with consultation fee and daily appointment capacity.",
+        "operationId": "register_doctor_api_v1_doctors_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DoctorCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoctorOut"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate license code",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Patients & Doctors"
+        ],
+        "summary": "List doctors with optional specialization filter",
+        "description": "Retrieve all registered clinic doctors.",
+        "operationId": "list_doctors_api_v1_doctors_get",
+        "parameters": [
+          {
+            "name": "specialization",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Case-insensitive specialization",
+              "title": "Specialization"
+            },
+            "description": "Case-insensitive specialization"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DoctorOut"
+                  },
+                  "title": "Response List Doctors Api V1 Doctors Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/doctors/{doctor_id}": {
+      "get": {
+        "tags": [
+          "Patients & Doctors"
+        ],
+        "summary": "Fetch doctor details by ID",
+        "description": "Retrieve a single doctor profile by ID.",
+        "operationId": "get_doctor_api_v1_doctors__doctor_id__get",
+        "parameters": [
+          {
+            "name": "doctor_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Doctor Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DoctorOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Doctor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/appointments": {
+      "post": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "Book a conflict-free appointment slot",
+        "description": "Book a patient visit while enforcing operating hours, uniqueness, and daily capacity.",
+        "operationId": "book_appointment_api_v1_appointments_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Slot outside clinic hours",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Patient or doctor not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Double-booked slot or daily cap reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "List clinic appointments",
+        "description": "Retrieve appointments optionally filtered by lifecycle status.",
+        "operationId": "list_appointments_api_v1_appointments_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AppointmentStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by SCHEDULED, COMPLETED, or CANCELLED",
+              "title": "Status"
+            },
+            "description": "Filter by SCHEDULED, COMPLETED, or CANCELLED"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AppointmentOut"
+                  },
+                  "title": "Response List Appointments Api V1 Appointments Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/appointments/{appointment_id}/cancel": {
+      "post": {
+        "tags": [
+          "Appointments"
+        ],
+        "summary": "Cancel a scheduled appointment",
+        "description": "Cancel a scheduled appointment and emit an audit/notification event.",
+        "operationId": "cancel_appointment_api_v1_appointments__appointment_id__cancel_post",
+        "parameters": [
+          {
+            "name": "appointment_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Appointment Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppointmentOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Appointment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Completed or already cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/consultations": {
+      "get": {
+        "tags": [
+          "Consultations"
+        ],
+        "summary": "List recorded consultations",
+        "description": "Retrieve all consultations ordered newest-first.",
+        "operationId": "list_consultations_api_v1_consultations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConsultationOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Consultations Api V1 Consultations Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Consultations"
+        ],
+        "summary": "Record clinical consultation and prescriptions",
+        "description": "Persist vitals, diagnosis, prescriptions, and mark the appointment COMPLETED.",
+        "operationId": "record_consultation_api_v1_consultations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsultationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsultationOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Appointment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Cancelled or already recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invoices": {
+      "get": {
+        "tags": [
+          "Billing & Payments"
+        ],
+        "summary": "List generated invoices",
+        "description": "Retrieve all clinic invoices ordered newest-first.",
+        "operationId": "list_invoices_api_v1_invoices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InvoiceOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Invoices Api V1 Invoices Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Billing & Payments"
+        ],
+        "summary": "Generate an invoice using a runtime BillingStrategy",
+        "description": "Calculate itemized charges using Strategy pattern and persist an UNPAID invoice.",
+        "operationId": "generate_invoice_api_v1_invoices_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid billing strategy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Appointment not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Appointment incomplete or already invoiced",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invoices/{invoice_id}/pay": {
+      "post": {
+        "tags": [
+          "Billing & Payments"
+        ],
+        "summary": "Settle an unpaid invoice via PaymentGateway adapter",
+        "description": "Process settlement through bKash, Card, or Cash adapter and emit INVOICE_PAID event.",
+        "operationId": "pay_invoice_api_v1_invoices__invoice_id__pay_post",
+        "parameters": [
+          {
+            "name": "invoice_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Invoice Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoicePayRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceOut"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "External payment gateway declined charge",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Invoice not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Invoice already paid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "tags": [
+          "Notifications & Audit"
+        ],
+        "summary": "List dispatched notifications and audit events",
+        "description": "Return recent Observer-dispatched notifications and audit log entries.",
+        "operationId": "list_notifications_api_v1_notifications_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationOut"
+                  },
+                  "title": "Response List Notifications Api V1 Notifications Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/summary": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "Retrieve operational KPIs and doctor utilization",
+        "description": "Aggregate patient, appointment, billing revenue, and doctor workload statistics.",
+        "operationId": "get_analytics_summary_api_v1_analytics_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalyticsSummaryOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "Liveness health probe",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalyticsSummaryOut": {
+        "properties": {
+          "total_patients": {
+            "type": "integer",
+            "title": "Total Patients"
+          },
+          "total_doctors": {
+            "type": "integer",
+            "title": "Total Doctors"
+          },
+          "total_appointments": {
+            "type": "integer",
+            "title": "Total Appointments"
+          },
+          "scheduled_appointments": {
+            "type": "integer",
+            "title": "Scheduled Appointments"
+          },
+          "completed_appointments": {
+            "type": "integer",
+            "title": "Completed Appointments"
+          },
+          "cancelled_appointments": {
+            "type": "integer",
+            "title": "Cancelled Appointments"
+          },
+          "total_billed_bdt": {
+            "type": "number",
+            "title": "Total Billed Bdt"
+          },
+          "total_collected_bdt": {
+            "type": "number",
+            "title": "Total Collected Bdt"
+          },
+          "outstanding_bdt": {
+            "type": "number",
+            "title": "Outstanding Bdt"
+          },
+          "doctor_utilization": {
+            "items": {
+              "$ref": "#/components/schemas/DoctorUtilizationOut"
+            },
+            "type": "array",
+            "title": "Doctor Utilization"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_patients",
+          "total_doctors",
+          "total_appointments",
+          "scheduled_appointments",
+          "completed_appointments",
+          "cancelled_appointments",
+          "total_billed_bdt",
+          "total_collected_bdt",
+          "outstanding_bdt",
+          "doctor_utilization"
+        ],
+        "title": "AnalyticsSummaryOut",
+        "description": "Operational KPI summary across all clinic modules."
+      },
+      "AppointmentCreate": {
+        "properties": {
+          "patient_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Patient Id",
+            "examples": [
+              1
+            ]
+          },
+          "doctor_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Doctor Id",
+            "examples": [
+              1
+            ]
+          },
+          "visit_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "title": "Visit Date",
+            "examples": [
+              "2026-12-01"
+            ]
+          },
+          "time_slot": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "title": "Time Slot",
+            "examples": [
+              "10:30"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 250,
+            "minLength": 2,
+            "title": "Reason",
+            "default": "General checkup"
+          }
+        },
+        "type": "object",
+        "required": [
+          "patient_id",
+          "doctor_id",
+          "visit_date",
+          "time_slot"
+        ],
+        "title": "AppointmentCreate",
+        "description": "Payload to schedule a clinic appointment."
+      },
+      "AppointmentOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "patient_id": {
+            "type": "integer",
+            "title": "Patient Id"
+          },
+          "doctor_id": {
+            "type": "integer",
+            "title": "Doctor Id"
+          },
+          "patient_name": {
+            "type": "string",
+            "title": "Patient Name",
+            "default": ""
+          },
+          "doctor_name": {
+            "type": "string",
+            "title": "Doctor Name",
+            "default": ""
+          },
+          "visit_date": {
+            "type": "string",
+            "title": "Visit Date"
+          },
+          "time_slot": {
+            "type": "string",
+            "title": "Time Slot"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AppointmentStatus"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "patient_id",
+          "doctor_id",
+          "visit_date",
+          "time_slot",
+          "reason",
+          "status",
+          "created_at"
+        ],
+        "title": "AppointmentOut",
+        "description": "Persisted appointment with joined patient and doctor summary."
+      },
+      "AppointmentStatus": {
+        "type": "string",
+        "enum": [
+          "SCHEDULED",
+          "COMPLETED",
+          "CANCELLED"
+        ],
+        "title": "AppointmentStatus",
+        "description": "Lifecycle states of a scheduled outpatient clinic appointment."
+      },
+      "ConsultationCreate": {
+        "properties": {
+          "appointment_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Appointment Id",
+            "examples": [
+              1
+            ]
+          },
+          "vitals": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Vitals",
+            "default": "BP 120/80, Pulse 74"
+          },
+          "diagnosis": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Diagnosis",
+            "examples": [
+              "Mild hypertension"
+            ]
+          },
+          "prescriptions": {
+            "items": {
+              "$ref": "#/components/schemas/PrescriptionItem"
+            },
+            "type": "array",
+            "title": "Prescriptions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "appointment_id",
+          "diagnosis"
+        ],
+        "title": "ConsultationCreate",
+        "description": "Payload to record physician diagnosis and prescriptions for a scheduled appointment."
+      },
+      "ConsultationOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "appointment_id": {
+            "type": "integer",
+            "title": "Appointment Id"
+          },
+          "vitals": {
+            "type": "string",
+            "title": "Vitals"
+          },
+          "diagnosis": {
+            "type": "string",
+            "title": "Diagnosis"
+          },
+          "prescriptions": {
+            "items": {
+              "$ref": "#/components/schemas/PrescriptionItem"
+            },
+            "type": "array",
+            "title": "Prescriptions"
+          },
+          "medication_fee": {
+            "type": "number",
+            "title": "Medication Fee"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "appointment_id",
+          "vitals",
+          "diagnosis",
+          "prescriptions",
+          "medication_fee",
+          "created_at"
+        ],
+        "title": "ConsultationOut",
+        "description": "Persisted clinical consultation summary."
+      },
+      "DoctorCreate": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Full Name",
+            "examples": [
+              "Dr. Nadia Islam"
+            ]
+          },
+          "specialization": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Specialization",
+            "examples": [
+              "Cardiology"
+            ]
+          },
+          "license_code": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 3,
+            "title": "License Code",
+            "examples": [
+              "BMDC-44210"
+            ]
+          },
+          "consultation_fee": {
+            "type": "number",
+            "maximum": 50000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Consultation Fee",
+            "examples": [
+              1000.0
+            ]
+          },
+          "daily_capacity": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Daily Capacity",
+            "default": 12,
+            "examples": [
+              12
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "full_name",
+          "specialization",
+          "license_code",
+          "consultation_fee"
+        ],
+        "title": "DoctorCreate",
+        "description": "Payload to register a clinic physician."
+      },
+      "DoctorOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "specialization": {
+            "type": "string",
+            "title": "Specialization"
+          },
+          "license_code": {
+            "type": "string",
+            "title": "License Code"
+          },
+          "consultation_fee": {
+            "type": "number",
+            "title": "Consultation Fee"
+          },
+          "daily_capacity": {
+            "type": "integer",
+            "title": "Daily Capacity"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "full_name",
+          "specialization",
+          "license_code",
+          "consultation_fee",
+          "daily_capacity",
+          "created_at"
+        ],
+        "title": "DoctorOut",
+        "description": "Persisted doctor record returned by the API."
+      },
+      "DoctorUtilizationOut": {
+        "properties": {
+          "doctor_id": {
+            "type": "integer",
+            "title": "Doctor Id"
+          },
+          "doctor_name": {
+            "type": "string",
+            "title": "Doctor Name"
+          },
+          "specialization": {
+            "type": "string",
+            "title": "Specialization"
+          },
+          "total_appointments": {
+            "type": "integer",
+            "title": "Total Appointments"
+          },
+          "completed_appointments": {
+            "type": "integer",
+            "title": "Completed Appointments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doctor_id",
+          "doctor_name",
+          "specialization",
+          "total_appointments",
+          "completed_appointments"
+        ],
+        "title": "DoctorUtilizationOut",
+        "description": "Aggregated visit and revenue metrics per doctor."
+      },
+      "ErrorResponse": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "examples": [
+              "Doctor slot 10:30 on 2026-12-01 is already booked"
+            ]
+          },
+          "error_code": {
+            "type": "string",
+            "title": "Error Code",
+            "examples": [
+              "CONFLICT_ERROR"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail",
+          "error_code"
+        ],
+        "title": "ErrorResponse",
+        "description": "Standard OpenAPI error envelope returned for 4xx/5xx responses."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InvoiceCreate": {
+        "properties": {
+          "appointment_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Appointment Id",
+            "examples": [
+              1
+            ]
+          },
+          "strategy_override": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Strategy Override",
+            "description": "Optional billing strategy override: STANDARD, SENIOR, INSURED, FOLLOW_UP",
+            "examples": [
+              "SENIOR"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "appointment_id"
+        ],
+        "title": "InvoiceCreate",
+        "description": "Payload to generate an invoice using an explicit or patient-tier billing strategy."
+      },
+      "InvoiceOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "appointment_id": {
+            "type": "integer",
+            "title": "Appointment Id"
+          },
+          "patient_name": {
+            "type": "string",
+            "title": "Patient Name",
+            "default": ""
+          },
+          "strategy_used": {
+            "type": "string",
+            "title": "Strategy Used"
+          },
+          "base_fee": {
+            "type": "number",
+            "title": "Base Fee"
+          },
+          "medication_fee": {
+            "type": "number",
+            "title": "Medication Fee"
+          },
+          "discount_amount": {
+            "type": "number",
+            "title": "Discount Amount"
+          },
+          "insurance_covered": {
+            "type": "number",
+            "title": "Insurance Covered"
+          },
+          "net_payable": {
+            "type": "number",
+            "title": "Net Payable"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus"
+          },
+          "payment_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Payment Method"
+          },
+          "transaction_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transaction Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "paid_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paid At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "appointment_id",
+          "strategy_used",
+          "base_fee",
+          "medication_fee",
+          "discount_amount",
+          "insurance_covered",
+          "net_payable",
+          "status",
+          "created_at"
+        ],
+        "title": "InvoiceOut",
+        "description": "Persisted invoice and settlement details."
+      },
+      "InvoicePayRequest": {
+        "properties": {
+          "method": {
+            "$ref": "#/components/schemas/PaymentMethod",
+            "examples": [
+              "BKASH"
+            ]
+          },
+          "payer_reference": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Payer Reference",
+            "default": "01700000000"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "title": "InvoicePayRequest",
+        "description": "Payload to settle an unpaid invoice via a PaymentGateway adapter."
+      },
+      "InvoiceStatus": {
+        "type": "string",
+        "enum": [
+          "UNPAID",
+          "PAID"
+        ],
+        "title": "InvoiceStatus",
+        "description": "Payment settlement status of a generated clinic invoice."
+      },
+      "NotificationOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "event_type": {
+            "type": "string",
+            "title": "Event Type"
+          },
+          "entity_id": {
+            "type": "integer",
+            "title": "Entity Id"
+          },
+          "channel": {
+            "type": "string",
+            "title": "Channel"
+          },
+          "recipient": {
+            "type": "string",
+            "title": "Recipient"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "external_ref": {
+            "type": "string",
+            "title": "External Ref"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "event_type",
+          "entity_id",
+          "channel",
+          "recipient",
+          "message",
+          "external_ref",
+          "created_at"
+        ],
+        "title": "NotificationOut",
+        "description": "Persisted notification and audit log entry."
+      },
+      "PatientCreate": {
+        "properties": {
+          "full_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Full Name",
+            "examples": [
+              "Rahim Uddin"
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 11,
+            "pattern": "^[0-9+\\-\\s]+$",
+            "title": "Phone",
+            "examples": [
+              "01711223344"
+            ]
+          },
+          "age": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Age",
+            "examples": [
+              65
+            ]
+          },
+          "tier": {
+            "$ref": "#/components/schemas/PatientTier",
+            "default": "REGULAR",
+            "examples": [
+              "SENIOR"
+            ]
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 120,
+            "title": "Email",
+            "default": "",
+            "examples": [
+              "rahim@example.com"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "full_name",
+          "phone",
+          "age"
+        ],
+        "title": "PatientCreate",
+        "description": "Payload to register a new clinic patient."
+      },
+      "PatientOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "age": {
+            "type": "integer",
+            "title": "Age"
+          },
+          "tier": {
+            "$ref": "#/components/schemas/PatientTier"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "full_name",
+          "phone",
+          "age",
+          "tier",
+          "email",
+          "created_at"
+        ],
+        "title": "PatientOut",
+        "description": "Persisted patient record returned by the API."
+      },
+      "PatientTier": {
+        "type": "string",
+        "enum": [
+          "REGULAR",
+          "SENIOR",
+          "INSURED"
+        ],
+        "title": "PatientTier",
+        "description": "Patient eligibility tier determining default billing discount strategy."
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "BKASH",
+          "CARD",
+          "CASH"
+        ],
+        "title": "PaymentMethod",
+        "description": "Supported payment settlement providers wrapped by PaymentGateway adapters."
+      },
+      "PrescriptionItem": {
+        "properties": {
+          "medicine_name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Medicine Name",
+            "examples": [
+              "Atorvastatin 10mg"
+            ]
+          },
+          "dosage": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Dosage",
+            "examples": [
+              "0+0+1 for 30 days"
+            ]
+          },
+          "cost": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Cost",
+            "examples": [
+              250.0
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "medicine_name",
+          "dosage",
+          "cost"
+        ],
+        "title": "PrescriptionItem",
+        "description": "Single medication line recorded during a consultation."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Patients & Doctors",
+      "description": "Module 1: Patient & Physician Registry"
+    },
+    {
+      "name": "Appointments",
+      "description": "Module 2: Conflict-Free Outpatient Scheduling"
+    },
+    {
+      "name": "Consultations",
+      "description": "Module 3: Clinical Vitals & Prescriptions"
+    },
+    {
+      "name": "Billing & Payments",
+      "description": "Module 4: Strategy Invoicing & Adapter Payments"
+    },
+    {
+      "name": "Notifications & Audit",
+      "description": "Module 5: Observer Event & Factory Logs"
+    },
+    {
+      "name": "Analytics",
+      "description": "Module 6: Operational KPIs & Doctor Utilization"
+    }
+  ]
+}
